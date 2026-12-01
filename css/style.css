@@ -313,10 +313,8 @@ a.sns:hover .sns-note { border-color: #444; color: var(--gray-200); }
 }
 .scope-ja { margin-top: 6px; font-family: var(--font-mincho); font-weight: 600; font-size: 1.05rem; letter-spacing: .1em; }
 .scope-note { font-size: .8rem; color: var(--gray-700); }
-.request-label {
-  margin-top: 36px; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .1em; color: var(--gray-500);
-}
-.request-label + .request-list { margin-top: 10px; }
+.request-subtitle { margin-top: 48px; }
+.request-subtitle + .request-list { margin-top: 14px; }
 .request-contact { margin-top: 48px; }
 .request-title { font-family: "Shippori Mincho", "Yu Mincho", serif; font-weight: 600; font-size: 1.15rem; letter-spacing: .12em; }
 .request-contact .join-text { margin-top: 6px; }
