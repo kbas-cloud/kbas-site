@@ -12,7 +12,7 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -28,10 +28,10 @@
         <span class="menu-icon" aria-hidden="true"></span>
       </button>
       <nav class="nav" id="nav" aria-label="メインメニュー">
-        <a href="#about">About</a>
-        <a href="#activities">Activities</a>
-        <a href="#works">Works</a>
-        <a href="#connection">Connection</a>
+        <a href="#about"><span class="nav-no">01</span>About</a>
+        <a href="#activities"><span class="nav-no">02</span>Activities</a>
+        <a href="#works"><span class="nav-no">03</span>Works</a>
+        <a href="#connection"><span class="nav-no">04</span>Connection</a>
         <a class="nav-cta" href="#join">Join</a>
       </nav>
     </div>
@@ -45,9 +45,8 @@
         </div>
 
         <div class="hero-bottom">
-          <div>
-            <p class="hero-sub">神奈川大学 放送研究会</p>
-          </div>
+          <p class="hero-sub">神奈川大学 放送研究会</p>
+          <p class="hero-info"><span class="label">Room</span>22-324 / 22-326</p>
           <div class="wave" id="wave" aria-hidden="true"></div>
         </div>
       </div>
@@ -56,8 +55,9 @@
     <section class="section" id="about">
       <div class="container grid">
         <header class="section-head">
-          <span class="section-no">01</span>
+          <span class="section-no">(01)</span>
           <h2>About</h2>
+          <p class="section-ja">部活紹介</p>
         </header>
         <div class="section-body">
           <p class="statement">KBAS は、神奈川大学の公認団体<br class="pc">「放送研究会」の通称です。</p>
@@ -79,8 +79,9 @@
     <section class="section" id="activities">
       <div class="container grid">
         <header class="section-head">
-          <span class="section-no">02</span>
+          <span class="section-no">(02)</span>
           <h2>Activities</h2>
+          <p class="section-ja">活動内容</p>
         </header>
         <ol class="section-body activities">
           <li><h3>ラジオ番組制作</h3></li>
@@ -93,8 +94,9 @@
     <section class="section" id="works">
       <div class="container grid">
         <header class="section-head">
-          <span class="section-no">03</span>
+          <span class="section-no">(03)</span>
           <h2>Works</h2>
+          <p class="section-ja">活動実績</p>
         </header>
         <div class="section-body">
           <div class="filters" id="works-filters"></div>
@@ -106,8 +108,9 @@
     <section class="section" id="connection">
       <div class="container grid">
         <header class="section-head">
-          <span class="section-no">04</span>
+          <span class="section-no">(04)</span>
           <h2>Connection</h2>
+          <p class="section-ja">SNS</p>
         </header>
         <ul class="section-body connection" id="connection-list"></ul>
       </div>
@@ -122,8 +125,17 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <img class="footer-logo" src="images/kbas-mark.svg" alt="KBAS" width="65" height="24">
-      <small>&copy; <span id="year"></span> KBAS 神奈川大学 放送研究会</small>
+      <img class="footer-logo" src="images/kbas-mark.svg" alt="KBAS" width="1935" height="713">
+      <div class="footer-meta">
+        <nav class="footer-nav" aria-label="フッターメニュー">
+          <a href="#about">About</a>
+          <a href="#activities">Activities</a>
+          <a href="#works">Works</a>
+          <a href="#connection">Connection</a>
+          <a href="#top">Top ↑</a>
+        </nav>
+        <small>&copy; <span id="year"></span> KBAS 神奈川大学 放送研究会</small>
+      </div>
     </div>
   </footer>
 
