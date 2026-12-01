@@ -93,18 +93,6 @@ ol, ul { list-style: none; padding: 0; }
 /* ---------- Hero ---------- */
 .hero { min-height: 100svh; display: flex; padding-top: 64px; }
 .hero-inner { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding-top: 40px; padding-bottom: 40px; }
-.hero-top { display: flex; justify-content: space-between; align-items: flex-start; }
-.on-air {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-family: var(--font-en); font-size: .78rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase;
-}
-.on-air-dot {
-  width: 7px; height: 7px; border-radius: 50%; background: currentColor;
-  animation: blink 1.6s steps(1) infinite;
-}
-@keyframes blink { 50% { opacity: 0; } }
-.hero-meta { font-family: var(--font-en); font-size: .78rem; letter-spacing: .08em; color: var(--gray-500); text-align: right; line-height: 1.6; }
-
 .hero-mark { display: flex; justify-content: center; align-items: center; flex: 1; }
 .hero-title { width: 100%; display: flex; justify-content: center; }
 .hero-logo { width: min(820px, 100%); height: auto; }
@@ -114,7 +102,6 @@ ol, ul { list-style: none; padding: 0; }
   border-top: 1px solid var(--black); padding-top: 20px;
 }
 .hero-sub { font-weight: 700; letter-spacing: .14em; }
-.hero-lead { color: var(--gray-700); font-size: .95rem; }
 
 .wave { display: flex; align-items: center; gap: 3px; height: 36px; }
 .wave i {
@@ -122,19 +109,6 @@ ol, ul { list-style: none; padding: 0; }
   animation: bar 1.4s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -70ms);
 }
 @keyframes bar { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
-
-/* ---------- Marquee ---------- */
-.marquee {
-  overflow: hidden; white-space: nowrap;
-  background: var(--black); color: var(--white);
-  font-family: var(--font-en); font-weight: 500; font-size: clamp(.9rem, 2vw, 1.1rem);
-  letter-spacing: .2em; text-transform: uppercase;
-  padding: 16px 0;
-}
-.marquee-track { display: inline-flex; animation: marquee 40s linear infinite; }
-.marquee-track span { padding: 0 1.6em; }
-.marquee-track span::before { content: "/"; margin-right: 3.2em; color: var(--gray-500); }
-@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- Sections ---------- */
 .section { padding: 128px 0; border-bottom: 1px solid var(--line); }
@@ -151,7 +125,6 @@ ol, ul { list-style: none; padding: 0; }
 }
 
 .statement { font-size: clamp(1.35rem, 3vw, 1.9rem); font-weight: 700; line-height: 1.6; letter-spacing: .02em; }
-.text { margin-top: 28px; color: var(--gray-700); max-width: 40em; }
 
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 56px; border-top: 1px solid var(--black); }
 .facts div { padding: 18px 16px 0 0; }
@@ -167,12 +140,10 @@ ol, ul { list-style: none; padding: 0; }
   counter-increment: act;
 }
 .activities li::before {
-  content: counter(act, decimal-leading-zero); grid-row: span 3;
+  content: counter(act, decimal-leading-zero); 
   font-family: var(--font-en); font-size: .85rem; color: var(--gray-500); padding-top: 4px;
 }
-.activity-en { font-family: var(--font-en); font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gray-500); }
 .activities h3 { font-size: clamp(1.2rem, 2.4vw, 1.5rem); }
-.activities p { color: var(--gray-700); font-size: .95rem; }
 
 /* ---------- Works ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
@@ -236,14 +207,9 @@ a.sns:hover .sns-arrow { transform: translate(3px, -3px); }
 
 /* ---------- Join ---------- */
 .join { background: var(--black); color: var(--white); padding: 128px 0 112px; }
-.join-label {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-family: var(--font-en); font-size: .78rem; letter-spacing: .22em; text-transform: uppercase;
-}
 .join-title {
-  margin-top: 24px;
-  font-family: var(--font-en); font-weight: 500;
-  font-size: clamp(3.4rem, 13vw, 10rem); line-height: .9; letter-spacing: -.045em;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 8vw, 5.5rem); line-height: 1.1; letter-spacing: .02em;
 }
 .join-body { margin-top: 56px; padding-top: 32px; border-top: 1px solid #333; max-width: 720px; margin-left: auto; }
 .join-lead { font-size: clamp(1.2rem, 2.6vw, 1.5rem); font-weight: 700; }

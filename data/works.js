@@ -7,36 +7,6 @@
 //   url:         詳細ページのリンク（省略可）
 //   image:       画像のパス（例 "images/works/festival.jpg"、省略可）
 window.WORKS = [
-  {
-    date: "2026-11",
-    category: "Event",
-    title: "大学祭 ステージ MC・音響",
-    description: "ここに活動の説明が入ります。",
-    url: "",
-    image: ""
-  },
-  {
-    date: "2026-09",
-    category: "Radio",
-    title: "ラジオ番組「〇〇」 第 1 回 公開",
-    description: "ここに活動の説明が入ります。",
-    url: "",
-    image: ""
-  },
-  {
-    date: "2026-07",
-    category: "Video",
-    title: "ショートドキュメンタリー「〇〇」",
-    description: "ここに活動の説明が入ります。",
-    url: "",
-    image: ""
-  },
-  {
-    date: "2026-06",
-    category: "Contest",
-    title: "〇〇コンテスト 出品",
-    description: "ここに活動の説明が入ります。",
-    url: "",
-    image: ""
-  }
+  { date: "2026-00", category: "Radio", title: "（実績タイトル）", description: "", url: "", image: "" },
+  { date: "2026-00", category: "Video", title: "（実績タイトル）", description: "", url: "", image: "" }
 ];

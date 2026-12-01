@@ -57,13 +57,6 @@
     wave.appendChild(bar);
   });
 
-  /* ---------- Marquee ---------- */
-  var marquee = document.getElementById("marquee");
-  var words = ["On Air", "Radio", "Video", "Voice", "Kanagawa University", "KBAS"];
-  words.concat(words, words, words).forEach(function (w) {
-    marquee.appendChild(el("span", null, w));
-  });
-
   /* ---------- Works ---------- */
   var works = (window.WORKS || []).slice().sort(function (a, b) {
     return String(b.date).localeCompare(String(a.date));
