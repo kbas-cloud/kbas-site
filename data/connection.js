@@ -1,10 +1,9 @@
-// SNS の一覧（Connection）です。
-//   name: 表示名（例 "X", "Instagram", "YouTube"）
-//   id:   アカウント名（例 "@kbas_official"）
-//   url:  プロフィールの URL
-// url が空のものは表示されません。
+// SNS の一覧（Connection）
+//   name: 表示名（X / Instagram / YouTube はアイコン付きで表示されます）
+//   id:   アカウント名
+//   url:  プロフィールの URL（空のときは「準備中」と表示されます）
 window.CONNECTION = [
-  { name: "X",         id: "@your_account", url: "" },
-  { name: "Instagram", id: "@your_account", url: "" },
-  { name: "YouTube",   id: "@your_channel", url: "" }
+  { name: "X",         id: "@kbas_jp",      url: "https://x.com/kbas_jp" },
+  { name: "Instagram", id: "@kbas_jindai",  url: "https://www.instagram.com/kbas_jindai/" },
+  { name: "YouTube",   id: "@YokohamaKBAS", url: "https://www.youtube.com/@YokohamaKBAS" }
 ];
