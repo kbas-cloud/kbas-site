@@ -550,7 +550,7 @@ html.is-locked { overflow: hidden; }
 .act-title { margin-top: 14px; font-size: clamp(1.25rem, 2.2vw, 1.5rem); font-weight: 600; letter-spacing: .14em; }
 .act-lead {
   margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--black);
-  font-size: .98rem; line-height: 2; letter-spacing: .04em; word-break: keep-all; overflow-wrap: anywhere;
+  font-size: .98rem; line-height: 2; letter-spacing: .04em; word-break: auto-phrase; overflow-wrap: anywhere;
 }
 .act-groups { display: grid; gap: 24px; margin-top: 32px; }
 .act-group-label {
@@ -629,6 +629,51 @@ body { word-break: auto-phrase; }
 .work-card-inner { transition: border-color .25s, transform .35s var(--ease), box-shadow .35s var(--ease); }
 a.work-card-inner:hover { box-shadow: 4px 4px 0 var(--black); transform: translate(-2px, -2px); border-color: var(--black); }
 a.work-card-inner:active { box-shadow: 1px 1px 0 var(--black); transform: translate(0, 0); }
+
+/* ==========================================================
+   スマホ向けの調整
+   ========================================================== */
+.connection-lead { word-break: keep-all; overflow-wrap: anywhere; }
+.footer-meta small { font-size: inherit; }
+@media (max-width: 600px) {
+  .request-scope { grid-template-columns: minmax(0, 1fr); }
+  .request-scope li { padding: 18px 16px 20px; }
+  .work-tag { font-size: .7rem; }
+  .footer-nav { gap: 0 22px; }
+  .footer-nav a { display: inline-flex; align-items: center; min-height: 40px; }
+  .footer-meta { font-size: .76rem; }
+}
+@media (max-width: 800px) {
+  /* 詳細ウィンドウ：図と文章をまとめてスクロール */
+  .act-body { display: block; overflow-y: auto; overscroll-behavior: contain; }
+  .act-visual { height: 30svh; min-height: 180px; }
+  .act-text { overflow: visible; }
+  .act-crumb { white-space: nowrap; padding: 0 14px; }
+  .act-crumb > span:first-child { display: none; }
+  .act-close { padding: 0 16px; }
+  .act-step { min-height: calc(var(--cell) * 1.25); padding: 0 14px; min-width: 0; }
+  .act-step-name { max-width: 100%; font-size: .86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+/* タッチ操作ではホバーの見た目を残さない */
+@media (hover: none) {
+  a.sns:hover { padding-left: 0; padding-right: 0; background: var(--white); color: inherit; }
+  a.sns:hover .sns-icon { border-color: var(--black); }
+  a.sns:hover .sns-id { color: var(--gray-500); }
+  a.sns:hover .sns-note { border-color: var(--hair, #d4d4d4); color: var(--gray-700); }
+  a.sns:hover .sns-arrow { transform: none; }
+  a.sns:active { background: var(--gray-50); }
+  .button:hover { background: var(--white); color: var(--black); }
+  .button:active { background: var(--black); color: var(--white); }
+  .filter:not([aria-pressed="true"]):hover { background: var(--white); border-color: var(--hair); }
+  .act-item:hover { background: var(--white); }
+  .act-item:hover .act-item-open { background: transparent; color: inherit; }
+  .act-item:active { background: var(--gray-50); }
+  a.work-card-inner:hover { box-shadow: none; transform: none; border-color: var(--hair); }
+  a.work-card-inner:active { background: var(--gray-50); }
+  .nav a:not(.nav-cta):hover::after { transform: scaleX(0); }
+  .act-step:hover { background: var(--white); color: inherit; }
+  .act-step:active { background: var(--black); color: var(--white); }
+}
 
 /* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s var(--ease), transform .9s var(--ease); }

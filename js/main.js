@@ -159,6 +159,7 @@
     if (!actWire && window.Wire) actWire = window.Wire.mount(canvas, a.model, { interactive: true, speed: 0.0018 });
     else if (actWire) actWire.set(a.model);
     dialog.querySelector(".act-text").scrollTop = 0;
+    dialog.querySelector(".act-body").scrollTop = 0;
   }
 
   function openAct(i, trigger) {
