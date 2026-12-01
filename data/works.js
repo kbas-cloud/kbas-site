@@ -1,12 +1,24 @@
+// ============================================================
 // 活動実績（Works）
-// サイト上で年ごとにまとめ、「新しい順／古い順」で並べ替えできます。
-// 1 件追加するときは { ... }, をコピーして書き換えてください。
-//   date:        日付（"2026-11" や "2026-11-03"）
-//   category:    カテゴリ（下の WORK_CATEGORIES のどれか）
-//   title:       イベント名など
-//   description: 担当した内容（省略可）
-//   url:         詳細ページのリンク（省略可）
-//   image:       画像のパス（例 "images/works/festival.jpg"、省略可）
+// ============================================================
+// ■ 追加のしかた
+//   下の「ここから追加」の行のすぐ下に、次の 1 行をコピーして書き換えるだけです。
+//   並び順はサイト側で日付から自動で決まるので、どこに書いても構いません。
+//
+//   { date: "2026-12-01", category: "アナウンス", title: "イベント名", description: "担当した内容", url: "" },
+//
+// ■ 項目
+//   date        必須  日付。"2026-12-01"（日まで）か "2026-12"（月まで）
+//   category    必須  "技術" か "アナウンス"（下の WORK_CATEGORIES のどれか）
+//   title       必須  イベント名など
+//   description 任意  担当した内容（例 "司会を担当しました。"）
+//   url         任意  X の投稿などのリンク。入れるとカードがリンクになります
+//   image       任意  画像のパス（例 "images/works/2026-festival.jpg"）。人が写っていないものにしてください
+//
+// ■ 注意
+//   ・文字は " " で囲み、行の最後に , を付けてください
+//   ・書き間違いがあると、ブラウザの開発者ツールのコンソールに警告が出ます
+// ============================================================
 
 // 最初に表示する件数（それ以上は「もっと見る」で表示）
 window.WORKS_LIMIT = 6;
@@ -15,52 +27,11 @@ window.WORKS_LIMIT = 6;
 window.WORK_CATEGORIES = ["技術", "アナウンス"];
 
 window.WORKS = [
-  {
-    date: "2026-11-08",
-    category: "アナウンス",
-    title: "神奈川大学サッカー部",
-    description: "場内アナウンスを担当しました。",
-    url: "",
-    image: ""
-  },
-  {
-    date: "2026-11-03",
-    category: "アナウンス",
-    title: "中山まつり",
-    description: "アナウンスを担当しました。",
-    url: "",
-    image: ""
-  },
-  {
-    date: "2026-10-24",
-    category: "アナウンス",
-    title: "チアホリック＆K-poppin",
-    description: "MC を担当しました。",
-    url: "https://x.com/kbas_jp/status/2115281147542536488",
-    image: ""
-  },
-  {
-    date: "2026-10-18",
-    category: "アナウンス",
-    title: "ホームカミングデー 2026",
-    description: "神奈川大学で開催。司会を担当しました。",
-    url: "https://x.com/kbas_jp/status/2115277389106229739",
-    image: ""
-  },
-  {
-    date: "2026-07",
-    category: "アナウンス",
-    title: "中山商店街 盆踊り大会",
-    description: "ちびっこスイカ割り大会の実況、盆踊りの曲紹介、場内アナウンスを担当しました。",
-    url: "https://x.com/kbas_jp/status/2081186218327597434",
-    image: ""
-  },
-  {
-    date: "2026-02",
-    category: "アナウンス",
-    title: "課外活動団体を讃える会",
-    description: "司会を担当しました。",
-    url: "https://x.com/kbas_jp/status/2018216613515006430",
-    image: ""
-  }
+  // ---- ここから追加 ----
+  { date: "2026-11-08", category: "アナウンス", title: "神奈川大学サッカー部", description: "場内アナウンスを担当しました。" },
+  { date: "2026-11-03", category: "アナウンス", title: "中山まつり", description: "アナウンスを担当しました。" },
+  { date: "2026-10-24", category: "アナウンス", title: "チアホリック＆K-poppin", description: "MC を担当しました。", url: "https://x.com/kbas_jp/status/2115281147542536488" },
+  { date: "2026-10-18", category: "アナウンス", title: "ホームカミングデー 2026", description: "神奈川大学で開催。司会を担当しました。", url: "https://x.com/kbas_jp/status/2115277389106229739" },
+  { date: "2026-07", category: "アナウンス", title: "中山商店街 盆踊り大会", description: "ちびっこスイカ割り大会の実況、盆踊りの曲紹介、場内アナウンスを担当しました。", url: "https://x.com/kbas_jp/status/2081186218327597434" },
+  { date: "2026-02", category: "アナウンス", title: "課外活動団体を讃える会", description: "司会を担当しました。", url: "https://x.com/kbas_jp/status/2018216613515006430" },
 ];

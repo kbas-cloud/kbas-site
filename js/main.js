@@ -191,7 +191,16 @@
   }
 
   /* ---------- Works ---------- */
-  var works = (window.WORKS || []).slice();
+  var works = (window.WORKS || []).filter(function (w, i) {
+    // data/works.js の書き間違いをコンソールで知らせる（表示は止めない）
+    var where = "data/works.js の " + (i + 1) + " 件目";
+    if (!w || !w.title) { console.warn(where + "：title がありません"); return false; }
+    if (!/^\d{4}-\d{2}(-\d{2})?$/.test(w.date || "")) console.warn(where + "（" + w.title + "）：date は \"2026-12\" か \"2026-12-01\" の形で書いてください");
+    if ((window.WORK_CATEGORIES || []).length && (window.WORK_CATEGORIES || []).indexOf(w.category) === -1) {
+      console.warn(where + "（" + w.title + "）：category \"" + w.category + "\" は WORK_CATEGORIES にありません");
+    }
+    return true;
+  });
   var worksList = document.getElementById("works-list");
   var controls = document.getElementById("works-filters");
   var state = { order: "desc", category: "", expanded: false };

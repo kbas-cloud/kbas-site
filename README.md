@@ -15,3 +15,5 @@ KBASは神奈川大学の公認団体である、放送研究会KBASの通称で
 - **Connection**：SNS・お問い合わせ
 
 公開先：https://kbas-cloud.github.io/kbas-site/
+
+更新方法は [MAINTENANCE.md](MAINTENANCE.md) を参照してください。
