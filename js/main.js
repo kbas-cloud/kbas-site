@@ -58,68 +58,110 @@
   });
 
   /* ---------- Works ---------- */
-  var works = (window.WORKS || []).slice().sort(function (a, b) {
-    return String(b.date).localeCompare(String(a.date));
-  });
+  var works = (window.WORKS || []).slice();
+  var worksList = document.getElementById("works-list");
+  var controls = document.getElementById("works-filters");
+  var state = { order: "desc", category: "" };
+
   var categories = [];
   works.forEach(function (w) {
     if (w.category && categories.indexOf(w.category) === -1) categories.push(w.category);
   });
 
-  var worksList = document.getElementById("works-list");
-  var filters = document.getElementById("works-filters");
-
-  if (works.length === 0) {
-    worksList.appendChild(el("li", "empty", "準備中です。"));
+  function formatDate(d) {
+    return String(d || "").replace(/-/g, ".");
   }
-  works.forEach(function (w) {
-    var li = el("li", "work reveal");
-    li.dataset.category = w.category || "";
-    var row = el(w.url ? "a" : "div", "work-row");
-    if (w.url) external(row, w.url);
 
-    row.appendChild(el("time", "work-date", String(w.date).replace(/-/g, ".")));
-    var main = el("div", "work-main");
-    main.appendChild(el("h3", "work-title", w.title));
-    if (w.description) main.appendChild(el("p", "work-desc", w.description));
-    row.appendChild(main);
+  function card(w) {
+    var li = el("li", "work-card");
+    var box = el(w.url ? "a" : "div", "work-card-inner");
+    if (w.url) external(box, w.url);
 
-    var side = el("div", "work-side");
-    if (w.category) side.appendChild(el("span", "work-tag", w.category));
-    if (w.url) side.appendChild(el("span", "work-arrow", "↗"));
-    row.appendChild(side);
-
+    var media = el("div", "work-media");
     if (w.image) {
-      var img = el("img", "work-thumb");
+      var img = el("img");
       img.src = w.image;
       img.alt = "";
       img.loading = "lazy";
-      row.appendChild(img);
+      media.appendChild(img);
+    } else {
+      media.classList.add("is-empty");
+      media.appendChild(el("span", "work-media-label", w.category || "KBAS"));
     }
-    li.appendChild(row);
-    worksList.appendChild(li);
-  });
+    box.appendChild(media);
 
-  if (categories.length > 1) {
-    ["All"].concat(categories).forEach(function (c, i) {
-      var b = el("button", "filter", c);
-      b.type = "button";
-      b.dataset.category = i === 0 ? "" : c;
-      b.setAttribute("aria-pressed", String(i === 0));
-      filters.appendChild(b);
+    var body = el("div", "work-body");
+    var meta = el("div", "work-meta");
+    meta.appendChild(el("time", "work-date", formatDate(w.date)));
+    if (w.category) meta.appendChild(el("span", "work-tag", w.category));
+    body.appendChild(meta);
+    body.appendChild(el("h3", "work-title", w.title));
+    if (w.description) body.appendChild(el("p", "work-desc", w.description));
+    if (w.url) body.appendChild(el("span", "work-more", "詳しく見る ↗"));
+    box.appendChild(body);
+
+    li.appendChild(box);
+    return li;
+  }
+
+  function renderWorks() {
+    worksList.textContent = "";
+    var list = works.filter(function (w) {
+      return !state.category || w.category === state.category;
+    }).sort(function (a, b) {
+      var c = String(a.date).localeCompare(String(b.date));
+      return state.order === "desc" ? -c : c;
     });
-    filters.addEventListener("click", function (e) {
-      var btn = e.target.closest(".filter");
-      if (!btn) return;
-      var selected = btn.dataset.category;
-      filters.querySelectorAll(".filter").forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b === btn));
-      });
-      worksList.querySelectorAll(".work").forEach(function (card) {
-        card.hidden = selected !== "" && card.dataset.category !== selected;
-      });
+
+    if (list.length === 0) {
+      worksList.appendChild(el("p", "empty", "準備中です。"));
+      return;
+    }
+
+    var currentYear = null, grid = null;
+    list.forEach(function (w) {
+      var year = String(w.date).slice(0, 4) || "—";
+      if (year !== currentYear) {
+        currentYear = year;
+        var group = el("section", "work-year");
+        group.appendChild(el("h3", "work-year-label", year));
+        grid = el("ul", "work-grid");
+        group.appendChild(grid);
+        worksList.appendChild(group);
+      }
+      grid.appendChild(card(w));
     });
   }
+
+  function segmented(label, options, key) {
+    var wrap = el("div", "seg");
+    wrap.setAttribute("role", "group");
+    wrap.setAttribute("aria-label", label);
+    options.forEach(function (o) {
+      var b = el("button", "filter", o.label);
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(state[key] === o.value));
+      b.addEventListener("click", function () {
+        state[key] = o.value;
+        wrap.querySelectorAll(".filter").forEach(function (x) {
+          x.setAttribute("aria-pressed", String(x === b));
+        });
+        renderWorks();
+      });
+      wrap.appendChild(b);
+    });
+    controls.appendChild(wrap);
+  }
+
+  if (works.length > 0) {
+    if (categories.length > 1) {
+      segmented("カテゴリで絞り込み", [{ label: "All", value: "" }].concat(categories.map(function (c) {
+        return { label: c, value: c };
+      })), "category");
+    }
+    segmented("並び順", [{ label: "新しい順", value: "desc" }, { label: "古い順", value: "asc" }], "order");
+  }
+  renderWorks();
 
   /* ---------- Connection ---------- */
   var sns = window.CONNECTION || [];
