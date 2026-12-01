@@ -95,6 +95,101 @@
     document.getElementById("hero-room").hidden = false;
   }
 
+  /* ---------- Activities (data/activities.js) ---------- */
+  var acts = window.ACTIVITIES || [];
+  var actList = document.getElementById("activities-list");
+  var dialog = document.getElementById("act-dialog");
+  var actIndex = 0, actWire = null, lastTrigger = null;
+  var pad2 = function (n) { return (n < 10 ? "0" : "") + n; };
+
+  acts.forEach(function (a, i) {
+    var li = el("li");
+    var b = el("button", "act-item");
+    b.type = "button";
+    b.setAttribute("aria-haspopup", "dialog");
+    b.appendChild(el("span", "act-item-no", pad2(i + 1)));
+    var text = el("span", "act-item-text");
+    text.appendChild(el("span", "act-item-title", a.title));
+    text.appendChild(el("span", "act-item-en", a.en));
+    if (a.summary) text.appendChild(el("span", "act-item-summary", a.summary));
+    b.appendChild(text);
+    var thumb = el("canvas", "act-item-thumb");
+    thumb.setAttribute("aria-hidden", "true");
+    b.appendChild(thumb);
+    var plus = el("span", "act-item-open");
+    plus.setAttribute("aria-hidden", "true");
+    b.appendChild(plus);
+    b.addEventListener("click", function () { openAct(i, b); });
+    li.appendChild(b);
+    actList.appendChild(li);
+    if (window.Wire) window.Wire.mount(thumb, a.model, { speed: 0.004, start: 0.5 + i });
+  });
+
+  function fillAct(i) {
+    var a = acts[i];
+    actIndex = i;
+    document.getElementById("act-no").textContent = pad2(i + 1) + " / " + pad2(acts.length);
+    document.getElementById("act-en").textContent = a.en;
+    document.getElementById("act-title").textContent = a.title;
+    var lead = document.getElementById("act-lead");
+    lead.textContent = "";
+    String(a.lead || "").split(/<br\s*\/?>/i).forEach(function (part, k) {
+      if (k) lead.appendChild(el("br"));
+      lead.appendChild(document.createTextNode(part));
+    });
+    var groups = document.getElementById("act-groups");
+    groups.textContent = "";
+    (a.groups || []).forEach(function (g) {
+      var box = el("section", "act-group");
+      box.appendChild(el("h4", "act-group-label", g.label));
+      var ul = el("ul", "act-tags");
+      (g.items || []).forEach(function (t) { ul.appendChild(el("li", null, t)); });
+      box.appendChild(ul);
+      groups.appendChild(box);
+    });
+    if (a.note) groups.appendChild(el("p", "act-note", a.note));
+
+    var prev = acts[(i - 1 + acts.length) % acts.length];
+    var next = acts[(i + 1) % acts.length];
+    document.querySelector("#act-prev .act-step-name").textContent = prev.title;
+    document.querySelector("#act-next .act-step-name").textContent = next.title;
+    document.querySelector(".act-nav").hidden = acts.length < 2;
+
+    var canvas = document.getElementById("act-canvas");
+    if (!actWire && window.Wire) actWire = window.Wire.mount(canvas, a.model, { interactive: true, speed: 0.005 });
+    else if (actWire) actWire.set(a.model);
+    dialog.querySelector(".act-text").scrollTop = 0;
+  }
+
+  function openAct(i, trigger) {
+    lastTrigger = trigger;
+    if (typeof dialog.showModal !== "function") return;
+    fillAct(i);
+    dialog.showModal();
+    document.documentElement.classList.add("is-locked");
+    if (actWire) actWire.refresh();
+  }
+  if (dialog) {
+    document.getElementById("act-close").addEventListener("click", function () { dialog.close(); });
+    document.getElementById("act-prev").addEventListener("click", function () {
+      fillAct((actIndex - 1 + acts.length) % acts.length);
+    });
+    document.getElementById("act-next").addEventListener("click", function () {
+      fillAct((actIndex + 1) % acts.length);
+    });
+    dialog.addEventListener("click", function (e) {
+      if (e.target === dialog) dialog.close();   // 背景クリックで閉じる
+    });
+    dialog.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") fillAct((actIndex + 1) % acts.length);
+      if (e.key === "ArrowLeft") fillAct((actIndex - 1 + acts.length) % acts.length);
+    });
+    dialog.addEventListener("close", function () {
+      document.documentElement.classList.remove("is-locked");
+      if (lastTrigger) lastTrigger.focus();
+    });
+  }
+
   /* ---------- Works ---------- */
   var works = (window.WORKS || []).slice();
   var worksList = document.getElementById("works-list");
@@ -329,7 +424,7 @@
       if (e.target.closest("a, button")) play("click");
     });
 
-    var hoverTargets = ".nav a, .work-card-inner, .sns, .button, .filter";
+    var hoverTargets = ".nav a, .work-card-inner, .sns, .button, .filter, .act-item, .act-step, .act-close";
     document.addEventListener("pointerover", function (e) {
       if (e.pointerType !== "mouse") return;
       var t = e.target.closest(hoverTargets);
