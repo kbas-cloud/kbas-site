@@ -13,6 +13,22 @@ window.WORK_CATEGORIES = ["技術", "アナウンス"];
 
 window.WORKS = [
   {
+    date: "2026-11-08",
+    category: "アナウンス",
+    title: "神奈川大学サッカー部 アナウンス",
+    description: "神奈川大学サッカー部の試合でアナウンスを担当しました。",
+    url: "",
+    image: ""
+  },
+  {
+    date: "2026-11-03",
+    category: "アナウンス",
+    title: "中山まつり アナウンス",
+    description: "中山まつりでアナウンスを担当しました。",
+    url: "",
+    image: ""
+  },
+  {
     date: "2026-10-24",
     category: "アナウンス",
     title: "チアホリック＆K-poppin MC",
