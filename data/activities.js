@@ -2,7 +2,7 @@
 // 項目をクリックすると詳細ウィンドウが開きます。
 //   title:   見出し
 //   en:      英語表記
-//   model:   ワイヤーフレームの図（"speaker" / "mic" / "network"）
+//   model:   ワイヤーフレームの図（"laptop" / "mic" / "network"）
 //   summary: 一覧に出す一行説明
 //   lead:    詳細ウィンドウの説明文（<br> で改行位置を指定できます）
 //   groups:  詳細ウィンドウの項目（label と items）
@@ -11,7 +11,7 @@ window.ACTIVITIES = [
   {
     title: "技術",
     en: "Technical",
-    model: "speaker",
+    model: "laptop",
     summary: "PA・動画編集・番組制作など、機材を使う活動",
     lead: "音響や映像の機材を扱い、<br>PA や動画編集、番組制作を担当します。",
     groups: [
@@ -34,10 +34,10 @@ window.ACTIVITIES = [
     title: "渉外",
     en: "Relations",
     model: "network",
-    summary: "他大学や放送・アナウンス団体との交流",
-    lead: "他大学や、放送・アナウンス団体との<br>渉外活動を行っています。",
+    summary: "他大学の放送・アナウンス団体との交流",
+    lead: "他大学の放送・アナウンス団体との<br>渉外活動を行っています。",
     groups: [
-      { label: "主な相手", items: ["他大学", "アナウンス団体", "放送団体"] }
+      { label: "主な相手", items: ["他大学の放送団体", "他大学のアナウンス団体"] }
     ]
   }
 ];

@@ -122,7 +122,7 @@
     b.addEventListener("click", function () { openAct(i, b); });
     li.appendChild(b);
     actList.appendChild(li);
-    if (window.Wire) window.Wire.mount(thumb, a.model, { speed: 0.004, start: 0.5 + i });
+    if (window.Wire) window.Wire.mount(thumb, a.model, { speed: 0.0012, start: 0.5 + i });
   });
 
   function fillAct(i) {
@@ -156,7 +156,7 @@
     document.querySelector(".act-nav").hidden = acts.length < 2;
 
     var canvas = document.getElementById("act-canvas");
-    if (!actWire && window.Wire) actWire = window.Wire.mount(canvas, a.model, { interactive: true, speed: 0.005 });
+    if (!actWire && window.Wire) actWire = window.Wire.mount(canvas, a.model, { interactive: true, speed: 0.0018 });
     else if (actWire) actWire.set(a.model);
     dialog.querySelector(".act-text").scrollTop = 0;
   }

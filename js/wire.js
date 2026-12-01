@@ -1,5 +1,5 @@
 /* ワイヤーフレームの 3D 図（外部ライブラリなし）
-   window.Wire.mount(canvas, "speaker" | "mic" | "network", { interactive, speed }) */
+   window.Wire.mount(canvas, "laptop" | "mic" | "network", { interactive, speed }) */
 (function () {
   "use strict";
 
@@ -29,26 +29,54 @@
 
   /* ---------- Models ---------- */
   var MODELS = {
-    // 技術：スピーカー
-    speaker: function () {
+    // 技術：ノートパソコン（画面に編集ソフトのタイムライン）
+    laptop: function () {
       var s = [], dots = [];
-      box(s, [0, 0, 0], 1.3, 2, 1);
-      box(s, [0, -1.08, 0], 1.1, 0.16, 0.8);
-      var f = 0.5;
-      ring(s, [0, -0.35, f], 0.48, "z");
-      ring(s, [0, -0.35, f + 0.06], 0.34, "z");
-      ring(s, [0, -0.35, f + 0.12], 0.14, "z", 24);
-      ring(s, [0, 0.55, f], 0.2, "z", 32);
-      ring(s, [0, 0.55, f + 0.05], 0.08, "z", 16);
-      for (var i = 0; i < 8; i++) {
-        var a = (i / 8) * TAU;
-        s.push([[Math.cos(a) * 0.34, -0.35 + Math.sin(a) * 0.34, f + 0.06],
-                [Math.cos(a) * 0.14, -0.35 + Math.sin(a) * 0.14, f + 0.12]]);
+      var W = 1.0, D = 0.7, y0 = -0.6, T = 0.07, top = y0 + T / 2;
+      box(s, [0, y0, 0], W * 2, T, D * 2);                       // 本体
+      function deck(x, z) { return [x, top, z]; }
+      for (var r = 0; r <= 4; r++) {                             // キーボード
+        var z = -0.6 + r * 0.14;
+        s.push([deck(-0.86, z), deck(0.86, z)]);
       }
-      [[-0.5, 0.88], [0.5, 0.88], [-0.5, -0.88], [0.5, -0.88]].forEach(function (p) {
-        dots.push([p[0], p[1], f]);
+      for (var c = 0; c <= 12; c++) {
+        var x = -0.86 + c * (1.72 / 12);
+        s.push([deck(x, -0.6), deck(x, -0.04)]);
+      }
+      [[-0.3, 0.1], [0.3, 0.1], [0.3, 0.58], [-0.3, 0.58]].forEach(function (p, i, arr) {  // トラックパッド
+        var q = arr[(i + 1) % arr.length];
+        s.push([deck(p[0], p[1]), deck(q[0], q[1])]);
       });
-      return { segs: s, dots: dots, scale: 0.95 };
+
+      var tilt = 0.2, H = 1.28, th = 0.05;                     // 画面
+      var up = [0, Math.cos(tilt), -Math.sin(tilt)], back = [0, -Math.sin(tilt) * th, -Math.cos(tilt) * th];
+      function sp(u, v, b) {
+        return [u, top + up[1] * v + (b ? back[1] : 0), -D + up[2] * v + (b ? back[2] : 0)];
+      }
+      [false, true].forEach(function (b) {
+        s.push([sp(-W, 0, b), sp(W, 0, b)], [sp(W, 0, b), sp(W, H, b)], [sp(W, H, b), sp(-W, H, b)], [sp(-W, H, b), sp(-W, 0, b)]);
+      });
+      [[-W, 0], [W, 0], [W, H], [-W, H]].forEach(function (p) { s.push([sp(p[0], p[1]), sp(p[0], p[1], true)]); });
+      var iw = 0.9, ib = 0.08, it = H - 0.08;                    // 表示領域
+      s.push([sp(-iw, ib), sp(iw, ib)], [sp(iw, ib), sp(iw, it)], [sp(iw, it), sp(-iw, it)], [sp(-iw, it), sp(-iw, ib)]);
+      s.push([sp(-iw, 0.62), sp(iw, 0.62)]);                     // プレビューとタイムラインの境目
+      s.push([sp(-0.42, 0.7), sp(0.42, 0.7)], [sp(0.42, 0.7), sp(0.42, 1.12)], [sp(0.42, 1.12), sp(-0.42, 1.12)], [sp(-0.42, 1.12), sp(-0.42, 0.7)]);
+      [[0.46, [[-0.84, -0.3], [-0.24, 0.38], [0.44, 0.84]]], [0.32, [[-0.7, 0.1], [0.16, 0.7]]]].forEach(function (tr) {
+        tr[1].forEach(function (clip) {                          // クリップ
+          var v0 = tr[0] - 0.05, v1 = tr[0] + 0.05;
+          s.push([sp(clip[0], v0), sp(clip[1], v0)], [sp(clip[1], v0), sp(clip[1], v1)], [sp(clip[1], v1), sp(clip[0], v1)], [sp(clip[0], v1), sp(clip[0], v0)]);
+        });
+      });
+      var prev = null;                                           // 音声波形
+      for (var i = 0; i <= 60; i++) {
+        var u = -0.84 + i * (1.68 / 60);
+        var p = sp(u, 0.17 + Math.sin(i * 0.9) * Math.sin(i * 0.23) * 0.05);
+        if (prev) s.push([prev, p]);
+        prev = p;
+      }
+      s.push([sp(0.05, 0.1), sp(0.05, 0.6)]);                    // 再生位置
+      dots.push(sp(0.05, 0.6));
+      return { segs: s, dots: dots, scale: 0.8, tilt: 0.38 };
     },
 
     // アナウンス・台詞：マイク
@@ -138,8 +166,8 @@
     var build = MODELS[name] || MODELS.network;
     var model = build();
     var ctx = canvas.getContext("2d");
-    var rotY = opts.start || 0.6, rotX = -0.32;
-    var speed = opts.speed == null ? 0.0035 : opts.speed;
+    var rotY = opts.start || 0.6, rotX = model.tilt != null ? model.tilt : -0.32;
+    var speed = opts.speed == null ? 0.0015 : opts.speed;
     var visible = false, raf = 0, dragging = false, lx = 0, ly = 0, w = 0, h = 0, dpr = 1;
 
     function resize() {
@@ -228,7 +256,7 @@
     return {
       set: function (next) {
         model = (MODELS[next] || MODELS.network)();
-        rotX = -0.32;
+        rotX = model.tilt != null ? model.tilt : -0.32;
         resize();
         draw();
         start();
