@@ -368,17 +368,41 @@ body {
   background: var(--white); border: 1px solid var(--hair);
 }
 .brand-logo { height: 20px; }
-.nav { gap: 0; background: var(--white); }
+.nav { gap: 0; background: var(--white); isolation: isolate; }
+@media (min-width: 801px) { .nav { position: relative; } }
 .nav a {
+  position: relative; z-index: 1;
   display: flex; align-items: center; height: var(--cell); padding: 0 16px;
   border: 1px solid var(--hair); margin-left: -1px;
-  transition: background-color .2s, color .2s;
+  transition: color .3s var(--ease), background-color .2s;
 }
-.nav a:not(.nav-cta)::after { display: none; }
-.nav a:hover, .nav a.is-current { background: var(--black); color: var(--white); border-color: var(--black); position: relative; z-index: 1; }
-.nav a:hover .nav-no, .nav a.is-current .nav-no { color: var(--gray-500); }
-.nav-cta { border-radius: 0; padding: 0 20px; background: var(--black); color: var(--white); border-color: var(--black) !important; }
+.nav a .nav-no { transition: color .3s var(--ease); }
+/* ホバー：下に短い線が伸びる（今いる欄の黒とは区別） */
+.nav a:not(.nav-cta)::after {
+  display: block; content: ""; position: absolute; left: 16px; right: 16px; bottom: 9px; height: 1px;
+  background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .3s var(--ease);
+}
+.nav a:not(.nav-cta):hover::after, .nav a:not(.nav-cta):focus-visible::after { transform: scaleX(1); transform-origin: left; }
+.nav a:not(.nav-cta):active { background: var(--gray-50); }
+/* 今いる欄：黒い枠が滑って移動する */
+.nav-indicator {
+  position: absolute; z-index: 0; top: 0; left: 0; height: var(--cell); width: 0;
+  background: var(--black); opacity: 0; pointer-events: none;
+  transition: transform .45s var(--ease), width .45s var(--ease), opacity .25s;
+}
+.nav-indicator.is-on { opacity: 1; }
+.nav a.is-current { color: var(--white); border-color: var(--black); }
+.nav a.is-current .nav-no { color: #a3a3a3; }
+.nav a.is-current:active { background: transparent; }
+.nav-cta { border-radius: 0; padding: 0 20px; background: var(--black); color: var(--white); border-color: var(--black) !important; transition: background-color .2s, color .2s; }
 .nav-cta:hover { background: var(--white) !important; color: var(--black) !important; }
+.nav-cta:active { background: var(--gray-200) !important; }
+
+/* スクロール量の細い線（画面最上部） */
+.scroll-progress {
+  position: fixed; z-index: 60; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--black); transform: scaleX(0); transform-origin: left; pointer-events: none;
+}
 
 /* セクション見出しの線を細く */
 .section { border-bottom: 1px solid var(--hair); background: transparent; }
@@ -440,6 +464,10 @@ body {
     font-size: 1rem;
   }
   .nav a { margin-left: 0; margin-top: -1px; padding: 0 16px; border: 1px solid var(--hair); background: var(--white); }
+  .nav-indicator { display: none; }
+  .nav .nav-cta { background: var(--black); color: var(--white); }
+  .nav a.is-current { background: var(--black); }
+  .nav a:not(.nav-cta)::after { bottom: 12px; }
   .nav .nav-cta { margin-top: -1px; justify-content: center; padding: 0; }
   .sound-cell { width: var(--cell); font-size: .6rem; }
   .sound-title { font-size: 0; gap: 0; }
@@ -585,9 +613,37 @@ body { word-break: auto-phrase; }
   .work-grid { grid-template-columns: 1fr; gap: 12px; }
 }
 
+/* ==========================================================
+   操作の手ごたえ
+   ========================================================== */
+.button, .filter, .act-step, .act-close, .mail-copy, .menu-button {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .12s ease;
+}
+.button:active, .filter:active, .act-step:active, .act-close:active, .mail-copy:active, .menu-button:active { transform: translateY(1px); }
+.filter:not([aria-pressed="true"]):hover { background: var(--gray-50); border-color: var(--black); position: relative; z-index: 2; }
+.button:focus-visible, .filter:focus-visible, .nav a:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+.act-item { transition: background-color .25s ease; }
+.act-item:hover { background: var(--gray-50); }
+.act-item:active .act-item-open { transform: scale(.96); }
+.act-item-open { transition: background-color .2s, color .2s, transform .12s; }
+.work-card-inner { transition: border-color .25s, transform .35s var(--ease), box-shadow .35s var(--ease); }
+a.work-card-inner:hover { box-shadow: 4px 4px 0 var(--black); transform: translate(-2px, -2px); border-color: var(--black); }
+a.work-card-inner:active { box-shadow: 1px 1px 0 var(--black); transform: translate(0, 0); }
+
 /* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: none; }
+/* 見出し：下から文字がせり上がる */
+.section-head.reveal { opacity: 1; transform: none; }
+.section-head > * { transition: opacity .7s var(--ease), transform .8s var(--ease), clip-path .8s var(--ease); }
+.section-head.reveal:not(.is-visible) > * { opacity: 0; transform: translateY(14px); }
+.section-head.reveal:not(.is-visible) h2 { opacity: 1; transform: translateY(40%); clip-path: inset(0 0 100% 0); }
+.section-head h2 { clip-path: inset(0 0 -10% 0); transition-delay: .08s; }
+.section-head .section-ja { transition-delay: .22s; }
+/* 本文：上から順に少しずつ */
+.section-body.reveal { opacity: 1; transform: none; }
+.section-body.reveal > * { transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--d, 0s) + .15s); }
+.section-body.reveal:not(.is-visible) > * { opacity: 0; transform: translateY(18px); }
 
 @media (max-width: 800px) {
   .hero { min-height: 78svh; }

@@ -490,20 +490,66 @@
   }
 
   /* ---------- Current section in nav ---------- */
-  var navLinks = nav.querySelectorAll('a[href^="#"]:not(.nav-cta)');
-  if ("IntersectionObserver" in window) {
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach(function (a) {
-          a.classList.toggle("is-current", a.getAttribute("href") === "#" + entry.target.id);
-        });
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    document.querySelectorAll("main section[id]").forEach(function (sec) { spy.observe(sec); });
+  // スクロール位置から「今いる欄」を 1 つだけ決め、黒い枠をそこへ滑らせる
+  var navLinks = [].slice.call(nav.querySelectorAll('a[href^="#"]:not(.nav-cta)'));
+  var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  var indicator = el("span", "nav-indicator");
+  indicator.setAttribute("aria-hidden", "true");
+  nav.insertBefore(indicator, nav.firstChild);
+  var progress = el("span", "scroll-progress");
+  progress.setAttribute("aria-hidden", "true");
+  document.body.appendChild(progress);
+  var currentIndex = -1, lockUntil = 0, spyQueued = false;
+
+  function moveIndicator() {
+    var a = navLinks[currentIndex];
+    if (!a || getComputedStyle(indicator).display === "none") { indicator.classList.remove("is-on"); return; }
+    indicator.style.width = a.offsetWidth + "px";
+    indicator.style.transform = "translateX(" + a.offsetLeft + "px)";
+    indicator.classList.add("is-on");
   }
+  function setCurrent(i) {
+    if (i === currentIndex) return;
+    currentIndex = i;
+    navLinks.forEach(function (a, k) {
+      a.classList.toggle("is-current", k === i);
+      if (k === i) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+    moveIndicator();
+  }
+  function spy() {
+    spyQueued = false;
+    var doc = document.documentElement;
+    var ratio = doc.scrollHeight > innerHeight ? scrollY / (doc.scrollHeight - innerHeight) : 0;
+    progress.style.transform = "scaleX(" + Math.min(1, Math.max(0, ratio)) + ")";
+    if (Date.now() < lockUntil) return;
+    var line = innerHeight * 0.35, idx = -1;
+    sections.forEach(function (sec, k) { if (sec && sec.getBoundingClientRect().top <= line) idx = k; });
+    if (scrollY + innerHeight >= doc.scrollHeight - 4) idx = sections.length - 1;   // 一番下まで来たら最後の欄
+    setCurrent(idx);
+  }
+  function queueSpy() { if (!spyQueued) { spyQueued = true; requestAnimationFrame(spy); } }
+  window.addEventListener("scroll", queueSpy, { passive: true });
+  window.addEventListener("resize", function () { moveIndicator(); queueSpy(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveIndicator);
+
+  // クリックしたらすぐその欄を選択し、スクロールが終わるまで途中の欄で光らせない
+  navLinks.forEach(function (a, k) {
+    a.addEventListener("click", function () {
+      setCurrent(k);
+      lockUntil = Date.now() + 1200;
+    });
+  });
+  window.addEventListener("scrollend", function () { lockUntil = 0; queueSpy(); });
+  ["wheel", "touchstart", "keydown"].forEach(function (t) {
+    window.addEventListener(t, function () { lockUntil = 0; }, { passive: true });
+  });
+  spy();
 
   /* ---------- Reveal on scroll ---------- */
+  document.querySelectorAll(".section-body").forEach(function (body) {
+    [].slice.call(body.children).slice(0, 6).forEach(function (c, i) { c.style.setProperty("--d", (i * 0.08) + "s"); });
+  });
   var targets = document.querySelectorAll(".section-head, .section-body, .reveal");
   targets.forEach(function (t) { t.classList.add("reveal"); });
   if ("IntersectionObserver" in window) {
