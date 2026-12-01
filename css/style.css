@@ -136,12 +136,16 @@ ol, ul { list-style: none; padding: 0; }
 }
 .section-head { display: flex; flex-direction: column; gap: 10px; }
 .section-no { font-family: var(--font-mono); font-size: .78rem; color: var(--gray-500); letter-spacing: .06em; }
-.section-head { gap: 6px; }
+.section-head { gap: 6px; container-type: inline-size; }
 .section-head h2 {
   font-family: var(--font-en); font-style: italic; font-weight: 800;
   font-stretch: 72%; font-variation-settings: "wdth" 72;
   text-transform: uppercase;
   font-size: clamp(3rem, 5vw, 4.4rem); line-height: .9; letter-spacing: -.01em;
+}
+/* 見出しが列の幅を超えないように（一番長い CONNECTION 基準） */
+@supports (font-size: 1cqi) {
+  .section-head h2 { font-size: min(clamp(3rem, 5vw, 4.4rem), 17cqi); }
 }
 .section-ja { font-size: .85rem; font-weight: 500; letter-spacing: .2em; color: var(--gray-700); }
 
