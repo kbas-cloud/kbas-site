@@ -8,11 +8,11 @@
   <meta property="og:title" content="KBAS | 神奈川大学 放送研究会">
   <meta property="og:description" content="神奈川大学 放送研究会 KBAS の紹介サイトです。">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#f5f5f3">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Crect x='8' y='13' width='2.5' height='6' rx='1.25' fill='%23cfe0f0'/%3E%3Crect x='12.5' y='9' width='2.5' height='14' rx='1.25' fill='%23f2d6da'/%3E%3Crect x='17' y='11' width='2.5' height='10' rx='1.25' fill='%23d3eadb'/%3E%3Crect x='21.5' y='14' width='2.5' height='4' rx='1.25' fill='%23e0d9f1'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -20,9 +20,9 @@
 
   <header class="header" id="header">
     <div class="container header-inner">
-      <a class="logo" href="#top" aria-label="KBAS トップへ">
-        <span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        KBAS
+      <a class="brand" href="#top" aria-label="KBAS トップへ">
+        <img class="brand-logo" src="images/logo.png" alt="KBAS" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+        <span class="brand-text" hidden>KBAS</span>
       </a>
       <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="nav">
         <span class="sr-only">メニュー</span>
@@ -40,103 +40,114 @@
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="hero-blobs" aria-hidden="true">
-        <span class="blob blob-sky"></span>
-        <span class="blob blob-blush"></span>
-        <span class="blob blob-mint"></span>
-      </div>
       <div class="container hero-inner">
-        <p class="on-air"><span class="on-air-dot" aria-hidden="true"></span>ON AIR</p>
-        <h1 class="hero-title">KBAS</h1>
-        <p class="hero-sub">神奈川大学 放送研究会</p>
-        <p class="hero-lead">声と映像で、まだ知らない誰かに届ける。</p>
-        <div class="wave-bars" id="wave" aria-hidden="true"></div>
-        <a class="scroll-hint" href="#about">Scroll</a>
+        <div class="hero-top">
+          <p class="on-air"><span class="on-air-dot" aria-hidden="true"></span>On Air</p>
+          <p class="hero-meta">Kanagawa Univ.<br>Broadcasting Club</p>
+        </div>
+
+        <div class="hero-mark">
+          <img class="hero-logo" src="images/logo.png" alt="KBAS" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <h1 class="hero-wordmark" hidden>KBAS</h1>
+        </div>
+
+        <div class="hero-bottom">
+          <div>
+            <p class="hero-sub">神奈川大学 放送研究会</p>
+            <p class="hero-lead">声と映像で、まだ知らない誰かに届ける。</p>
+          </div>
+          <div class="wave" id="wave" aria-hidden="true"></div>
+        </div>
       </div>
     </section>
 
     <div class="marquee" aria-hidden="true">
-      <div class="marquee-track"><span>ON AIR</span><span>RADIO</span><span>VIDEO</span><span>ANNOUNCE</span><span>KBAS</span><span>ON AIR</span><span>RADIO</span><span>VIDEO</span><span>ANNOUNCE</span><span>KBAS</span><span>ON AIR</span><span>RADIO</span><span>VIDEO</span><span>ANNOUNCE</span><span>KBAS</span><span>ON AIR</span><span>RADIO</span><span>VIDEO</span><span>ANNOUNCE</span><span>KBAS</span></div>
+      <div class="marquee-track" id="marquee"></div>
     </div>
 
     <section class="section" id="about">
-      <div class="container split">
-        <div class="section-head reveal">
-          <p class="eyebrow">01</p>
+      <div class="container grid">
+        <header class="section-head">
+          <span class="section-no">01</span>
           <h2>About</h2>
-        </div>
-        <div class="reveal">
-          <p class="about-lead">KBAS は、神奈川大学の公認団体「放送研究会」の通称です。</p>
-          <p class="about-text">ここに部活の紹介文が入ります。どんな活動をしているか、どんな雰囲気か、どんな人に来てほしいかを 2〜3 文で書くと伝わりやすくなります。</p>
+        </header>
+        <div class="section-body">
+          <p class="statement">KBAS は、神奈川大学の公認団体<br class="pc">「放送研究会」の通称です。</p>
+          <p class="text">ここに部活の紹介文が入ります。どんな活動をしているか、どんな雰囲気か、どんな人に来てほしいかを 2〜3 文で書くと伝わりやすくなります。</p>
           <dl class="facts">
-            <div class="fact"><dt>活動日</dt><dd>毎週 〇曜日</dd></div>
-            <div class="fact"><dt>活動場所</dt><dd>〇〇キャンパス</dd></div>
-            <div class="fact"><dt>部員数</dt><dd>〇〇名</dd></div>
+            <div><dt>活動日</dt><dd>毎週 〇曜日</dd></div>
+            <div><dt>活動場所</dt><dd>〇〇キャンパス</dd></div>
+            <div><dt>部員数</dt><dd>〇〇名</dd></div>
           </dl>
         </div>
       </div>
     </section>
 
-    <section class="section section-gray" id="activities">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">02</p>
+    <section class="section" id="activities">
+      <div class="container grid">
+        <header class="section-head">
+          <span class="section-no">02</span>
           <h2>Activities</h2>
-        </div>
-        <ul class="activities">
-          <li class="activity reveal" style="--tint: var(--sky)">
-            <span class="activity-no">A</span>
+        </header>
+        <ol class="section-body activities">
+          <li>
+            <span class="activity-en">Radio</span>
             <h3>ラジオ番組制作</h3>
             <p>企画・台本・収録・編集まで、番組づくりをひと通り行います。</p>
           </li>
-          <li class="activity reveal" style="--tint: var(--blush)">
-            <span class="activity-no">B</span>
+          <li>
+            <span class="activity-en">Video</span>
             <h3>映像制作</h3>
             <p>撮影から編集まで、映像作品やイベントの記録映像を制作します。</p>
           </li>
-          <li class="activity reveal" style="--tint: var(--mint)">
-            <span class="activity-no">C</span>
+          <li>
+            <span class="activity-en">Voice</span>
             <h3>アナウンス・朗読</h3>
             <p>発声や読みの練習を重ね、番組やイベントで声を届けます。</p>
           </li>
-        </ul>
+        </ol>
       </div>
     </section>
 
     <section class="section" id="works">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">03</p>
+      <div class="container grid">
+        <header class="section-head">
+          <span class="section-no">03</span>
           <h2>Works</h2>
+        </header>
+        <div class="section-body">
+          <div class="filters" id="works-filters" role="group" aria-label="カテゴリで絞り込み"></div>
+          <ul class="works" id="works-list"></ul>
         </div>
-        <div class="filters" id="works-filters" role="group" aria-label="カテゴリで絞り込み"></div>
-        <ul class="works" id="works-list"></ul>
       </div>
     </section>
 
-    <section class="section section-gray" id="connection">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">04</p>
+    <section class="section" id="connection">
+      <div class="container grid">
+        <header class="section-head">
+          <span class="section-no">04</span>
           <h2>Connection</h2>
-        </div>
-        <ul class="connection" id="connection-list"></ul>
+        </header>
+        <ul class="section-body connection" id="connection-list"></ul>
       </div>
     </section>
 
     <section class="join" id="join">
-      <div class="container join-inner reveal">
-        <p class="eyebrow eyebrow-light">Join us</p>
-        <h2>新入部員、<wbr>募集中。</h2>
-        <p>経験は問いません。見学や質問は SNS の DM からお気軽にどうぞ。</p>
-        <a class="button" href="#connection">SNS をみる</a>
+      <div class="container">
+        <p class="join-label"><span class="on-air-dot" aria-hidden="true"></span>Open all year</p>
+        <h2 class="join-title">Join KBAS</h2>
+        <div class="join-body">
+          <p class="join-lead">新入部員は、1 年を通して募集しています。</p>
+          <p class="join-text">学年や経験は問いません。見学・質問・入部の相談は、SNS の DM からお気軽にどうぞ。</p>
+          <div class="join-actions" id="join-actions"></div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span class="logo logo-small">KBAS</span>
+      <span class="footer-brand">KBAS</span>
       <small>&copy; <span id="year"></span> KBAS 神奈川大学 放送研究会</small>
     </div>
   </footer>
