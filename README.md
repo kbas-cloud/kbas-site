@@ -2,7 +2,9 @@
 
 神奈川大学 放送研究会 KBAS の紹介サイトです。
 
-公開先：https://kbas-cloud.github.io/kbas-site/
+- 公開先：https://kbas-cloud.github.io/kbas-site/
+- このリポジトリは、サイトを GitHub Pages で公開するためのものです。
+- サイトは部員による個人制作です。
 
 ## KBAS について
 
