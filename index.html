@@ -47,7 +47,7 @@
 
         <div class="hero-bottom">
           <p class="hero-sub">神奈川大学 放送研究会</p>
-          <p class="hero-info"><span class="label">Room</span>22-324 / 22-326</p>
+          <p class="hero-info" id="hero-room" hidden><span class="label">Room</span><span id="hero-room-value"></span></p>
           <div class="wave" id="wave" aria-hidden="true"></div>
         </div>
       </div>
@@ -62,11 +62,7 @@
         </header>
         <div class="section-body">
           <p class="statement">KBAS は、神奈川大学の公認団体<br class="pc">「放送研究会」の通称です。</p>
-          <dl class="facts">
-            <div><dt>活動日</dt><dd>毎週 月・火<span class="fact-note">2026 年度後期</span></dd></div>
-            <div><dt>活動場所</dt><dd>22-324、22-326（スタジオ）</dd></div>
-            <div><dt>部員数</dt><dd>約 15 名</dd></div>
-          </dl>
+          <dl class="facts" id="facts"></dl>
           <div class="join" id="join">
             <h3 class="join-title">部員募集</h3>
             <p class="join-lead">新入部員は通年で募集しています。</p>
@@ -171,6 +167,7 @@
     </div>
   </footer>
 
+  <script src="data/club.js"></script>
   <script src="data/works.js"></script>
   <script src="data/connection.js"></script>
   <script src="data/sounds.js"></script>

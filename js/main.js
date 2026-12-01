@@ -59,6 +59,23 @@
     wave.appendChild(bar);
   });
 
+  /* ---------- Club facts (data/club.js) ---------- */
+  var club = window.CLUB || {};
+  var factsEl = document.getElementById("facts");
+  (club.facts || []).forEach(function (f) {
+    var row = el("div");
+    row.appendChild(el("dt", null, f.label));
+    var dd = el("dd", null, f.value);
+    if (f.note) dd.appendChild(el("span", "fact-note", f.note));
+    row.appendChild(dd);
+    factsEl.appendChild(row);
+  });
+  if (!factsEl.children.length) factsEl.hidden = true;
+  if (club.room) {
+    document.getElementById("hero-room-value").textContent = club.room;
+    document.getElementById("hero-room").hidden = false;
+  }
+
   /* ---------- Works ---------- */
   var works = (window.WORKS || []).slice();
   var worksList = document.getElementById("works-list");
