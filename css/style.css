@@ -207,26 +207,39 @@ a.sns:hover .sns-arrow { transform: translate(3px, -3px); }
 
 .empty { color: var(--gray-500); padding: 24px 0; }
 
-/* ---------- Join ---------- */
-.join { background: var(--black); color: var(--white); padding: 128px 0 112px; }
-.join-title {
-  font-weight: 700;
-  font-size: clamp(2.6rem, 8vw, 5.5rem); line-height: 1.1; letter-spacing: .02em;
-}
-.join-body { margin-top: 56px; padding-top: 32px; border-top: 1px solid #333; max-width: 720px; margin-left: auto; }
-.join-lead { font-size: clamp(1.2rem, 2.6vw, 1.5rem); font-weight: 700; }
-.join-text { margin-top: 12px; color: #b5b5b5; }
-.join-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+/* ---------- Join (About 内) ---------- */
+.join { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--black); }
+.join-title { font-size: clamp(1.3rem, 2.6vw, 1.6rem); }
+.join-lead { margin-top: 12px; font-weight: 700; }
+.join-text { margin-top: 4px; color: var(--gray-700); }
+.join-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .button {
-  display: inline-flex; align-items: center; gap: 12px;
-  padding: 14px 26px; border-radius: 999px; border: 1px solid var(--white);
-  font-family: var(--font-en); font-weight: 500; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 22px; border-radius: 999px; border: 1px solid var(--black);
+  font-family: var(--font-en); font-weight: 500; font-size: .92rem; text-decoration: none;
   transition: background-color .25s, color .25s;
 }
 .button svg { width: 16px; height: 16px; }
-.button:hover { background: var(--white); color: var(--black); }
-.button-primary { background: var(--white); color: var(--black); }
-.button-primary:hover { background: transparent; color: var(--white); }
+.button:hover { background: var(--black); color: var(--white); }
+.button-primary { background: var(--black); color: var(--white); }
+.button-primary:hover { background: var(--white); color: var(--black); }
+
+/* ---------- Sound toggle ---------- */
+.sound-toggle {
+  position: fixed; right: 20px; bottom: 20px; z-index: 40;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 9px 16px; border-radius: 999px;
+  background: var(--white); color: var(--black); border: 1px solid var(--black);
+  font: 500 .78rem var(--font-en); letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+  transition: background-color .25s, color .25s;
+}
+.sound-toggle[aria-pressed="true"] { background: var(--black); color: var(--white); }
+.sound-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.sound-bars i { display: block; width: 2px; height: 30%; background: currentColor; }
+.sound-toggle[aria-pressed="true"] .sound-bars i { animation: eq .9s ease-in-out infinite alternate; }
+.sound-toggle[aria-pressed="true"] .sound-bars i:nth-child(2) { animation-delay: -.3s; }
+.sound-toggle[aria-pressed="true"] .sound-bars i:nth-child(3) { animation-delay: -.6s; }
+@keyframes eq { from { height: 25%; } to { height: 100%; } }
 
 /* ---------- Footer ---------- */
 .footer { background: var(--black); color: var(--gray-500); padding: 28px 0 32px; border-top: 1px solid #262626; }
@@ -239,7 +252,6 @@ a.sns:hover .sns-arrow { transform: translate(3px, -3px); }
 
 @media (max-width: 800px) {
   .section { padding: 88px 0; }
-  .join { padding: 96px 0 80px; }
   .facts { grid-template-columns: 1fr; }
   .facts div, .facts div + div { padding: 14px 0; border-left: 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
   .activities li { grid-template-columns: 40px 1fr; }

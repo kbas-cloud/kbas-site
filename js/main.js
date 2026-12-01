@@ -199,8 +199,65 @@
     actions.appendChild(a);
   });
 
+  /* ---------- Sound effects ---------- */
+  var sounds = window.SOUNDS || {};
+  var soundKeys = ["click", "hover", "on"].filter(function (k) { return sounds[k]; });
+  var toggle = document.getElementById("sound-toggle");
+
+  if (soundKeys.length > 0) {
+    var enabled = false;
+    var lastHover = 0;
+    var volume = typeof sounds.volume === "number" ? sounds.volume : 0.5;
+    var pool = {};
+    soundKeys.forEach(function (k) {
+      var a = new Audio(sounds[k]);
+      a.preload = "auto";
+      a.volume = volume;
+      pool[k] = a;
+    });
+
+    var play = function (key) {
+      if (!enabled || !pool[key]) return;
+      var a = pool[key].cloneNode();
+      a.volume = volume;
+      var p = a.play();
+      if (p && p.catch) p.catch(function () {});
+    };
+
+    var setEnabled = function (on) {
+      enabled = on;
+      toggle.setAttribute("aria-pressed", String(on));
+      toggle.querySelector(".sound-label").textContent = on ? "Sound On" : "Sound Off";
+      try { localStorage.setItem("kbas-sound", on ? "1" : "0"); } catch (e) {}
+    };
+
+    toggle.hidden = false;
+    try { if (localStorage.getItem("kbas-sound") === "1") setEnabled(true); } catch (e) {}
+
+    toggle.addEventListener("click", function () {
+      setEnabled(!enabled);
+      if (enabled) play(pool.on ? "on" : "click");
+    });
+
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("#sound-toggle")) return;
+      if (e.target.closest("a, button")) play("click");
+    });
+
+    var hoverTargets = ".nav a, .work-card-inner, .sns, .button, .filter";
+    document.addEventListener("pointerover", function (e) {
+      if (e.pointerType !== "mouse") return;
+      var t = e.target.closest(hoverTargets);
+      if (!t || (e.relatedTarget && t.contains(e.relatedTarget))) return;
+      var now = Date.now();
+      if (now - lastHover < 80) return;
+      lastHover = now;
+      play("hover");
+    });
+  }
+
   /* ---------- Reveal on scroll ---------- */
-  var targets = document.querySelectorAll(".section-head, .section-body, .reveal, .join-body");
+  var targets = document.querySelectorAll(".section-head, .section-body, .reveal");
   targets.forEach(function (t) { t.classList.add("reveal"); });
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
