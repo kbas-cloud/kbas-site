@@ -602,11 +602,6 @@ body { word-break: auto-phrase; }
 }
 .mail-copy.is-copied { background: var(--black); color: var(--white); }
 .noscript { padding: 12px 16px; background: var(--black); color: var(--white); font-size: .85rem; text-align: center; }
-@media (max-width: 360px) {
-  .sns { gap: 14px; }
-  .mail-pair { flex-wrap: wrap; }
-  .mail-copy { margin-left: 0; margin-top: -1px; }
-}
 @media (max-width: 600px) {
   .mail-pair .button:first-child { padding: 0 14px; font-size: .84rem; }
   .mail-copy { padding: 0 14px; }
@@ -635,6 +630,7 @@ a.work-card-inner:active { box-shadow: 1px 1px 0 var(--black); transform: transl
    ========================================================== */
 .connection-lead { word-break: keep-all; overflow-wrap: anywhere; }
 .footer-meta small { font-size: inherit; }
+.nowrap { white-space: nowrap; }
 @media (max-width: 600px) {
   .request-scope { grid-template-columns: minmax(0, 1fr); }
   .request-scope li { padding: 18px 16px 20px; }
@@ -675,6 +671,14 @@ a.work-card-inner:active { box-shadow: 1px 1px 0 var(--black); transform: transl
   .act-step:active { background: var(--black); color: var(--white); }
 }
 
+/* 幅 360px 以下（iPhone SE など） */
+@media (max-width: 360px) {
+  .sns { gap: 14px; }
+  .mail-pair .button:first-child { padding: 0 10px; gap: 8px; font-size: .76rem; }
+  .mail-copy { padding: 0 10px; }
+  .request-list li { font-size: .8rem; letter-spacing: 0; padding: 0 10px; white-space: nowrap; }
+}
+
 /* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: none; }
@@ -682,8 +686,8 @@ a.work-card-inner:active { box-shadow: 1px 1px 0 var(--black); transform: transl
 .section-head.reveal { opacity: 1; transform: none; }
 .section-head > * { transition: opacity .7s var(--ease), transform .8s var(--ease), clip-path .8s var(--ease); }
 .section-head.reveal:not(.is-visible) > * { opacity: 0; transform: translateY(14px); }
-.section-head.reveal:not(.is-visible) h2 { opacity: 1; transform: translateY(40%); clip-path: inset(0 0 100% 0); }
-.section-head h2 { clip-path: inset(0 0 -10% 0); transition-delay: .08s; }
+.section-head.reveal:not(.is-visible) h2 { opacity: 1; transform: translateY(40%); clip-path: inset(0 -20% 100% -20%); }
+.section-head h2 { clip-path: inset(-20% -20% -20% -20%); transition-delay: .08s; }
 .section-head .section-ja { transition-delay: .22s; }
 /* 本文：上から順に少しずつ */
 .section-body.reveal { opacity: 1; transform: none; }
@@ -695,6 +699,8 @@ a.work-card-inner:active { box-shadow: 1px 1px 0 var(--black); transform: transl
   .section { padding: 88px 0; }
   .facts { grid-auto-flow: row; grid-template-columns: 1fr; }
   .facts div, .facts div + div { padding: 14px 0; border-left: 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
+  .facts dd { text-align: right; }
+  .facts dt { flex-shrink: 0; margin-right: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

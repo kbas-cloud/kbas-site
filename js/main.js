@@ -84,7 +84,11 @@
   (club.facts || []).forEach(function (f) {
     var row = el("div");
     row.appendChild(el("dt", null, f.label));
-    var dd = el("dd", null, f.value);
+    var dd = el("dd");
+    // 配列なら各部分を途中で折り返さない（例：["22-324、", "22-326（スタジオ）"]）
+    (Array.isArray(f.value) ? f.value : [f.value]).forEach(function (part) {
+      dd.appendChild(el("span", "nowrap", part));
+    });
     if (f.note) dd.appendChild(el("span", "fact-note", f.note));
     row.appendChild(dd);
     factsEl.appendChild(row);
