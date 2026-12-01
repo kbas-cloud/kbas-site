@@ -5,11 +5,11 @@
 //   下の「ここから追加」の行のすぐ下に、次の 1 行をコピーして書き換えるだけです。
 //   並び順はサイト側で日付から自動で決まるので、どこに書いても構いません。
 //
-//   { date: "2026-12-01", category: "アナウンス", title: "イベント名", description: "担当した内容", url: "" },
+//   { date: "2026-12-01", category: "アナウンス・司会", title: "イベント名", description: "担当した内容", url: "" },
 //
 // ■ 項目
 //   date        必須  日付。"2026-12-01"（日まで）か "2026-12"（月まで）
-//   category    必須  "技術" か "アナウンス"（下の WORK_CATEGORIES のどれか）
+//   category    必須  "技術"・"アナウンス・司会"・"その他" のどれか（下の WORK_CATEGORIES の name）
 //   title       必須  イベント名など
 //   description 任意  担当した内容（例 "司会を担当しました。"）
 //   url         任意  X の投稿などのリンク。入れるとカードがリンクになります
@@ -23,15 +23,21 @@
 // 最初に表示する件数（それ以上は「もっと見る」で表示）
 window.WORKS_LIMIT = 6;
 
-// 絞り込みボタンに出すカテゴリ（この順で並びます）
-window.WORK_CATEGORIES = ["技術", "アナウンス"];
+// 分類（絞り込みボタンにこの順で並びます）
+//   name:  works の category に書く名前（カードのタグにも表示）
+//   label: 絞り込みボタンに出す英字（短めに）
+window.WORK_CATEGORIES = [
+  { name: "技術",             label: "Tech" },
+  { name: "アナウンス・司会", label: "Announce" },
+  { name: "その他",           label: "Other" }
+];
 
 window.WORKS = [
   // ---- ここから追加 ----
-  { date: "2026-11-08", category: "アナウンス", title: "神奈川大学サッカー部", description: "場内アナウンスを担当しました。" },
-  { date: "2026-11-03", category: "アナウンス", title: "中山まつり", description: "アナウンスを担当しました。" },
-  { date: "2026-10-24", category: "アナウンス", title: "チアホリック＆K-poppin", description: "MC を担当しました。", url: "https://x.com/kbas_jp/status/2115281147542536488" },
-  { date: "2026-10-18", category: "アナウンス", title: "ホームカミングデー 2026", description: "神奈川大学で開催。司会を担当しました。", url: "https://x.com/kbas_jp/status/2115277389106229739" },
-  { date: "2026-07", category: "アナウンス", title: "中山商店街 盆踊り大会", description: "ちびっこスイカ割り大会の実況、盆踊りの曲紹介、場内アナウンスを担当しました。", url: "https://x.com/kbas_jp/status/2081186218327597434" },
-  { date: "2026-02", category: "アナウンス", title: "課外活動団体を讃える会", description: "司会を担当しました。", url: "https://x.com/kbas_jp/status/2018216613515006430" },
+  { date: "2026-11-08", category: "アナウンス・司会", title: "神奈川大学サッカー部", description: "場内アナウンスを担当しました。" },
+  { date: "2026-11-03", category: "アナウンス・司会", title: "中山まつり", description: "アナウンスを担当しました。" },
+  { date: "2026-10-24", category: "アナウンス・司会", title: "チアホリック＆K-poppin", description: "MC を担当しました。", url: "https://x.com/kbas_jp/status/2115281147542536488" },
+  { date: "2026-10-18", category: "アナウンス・司会", title: "ホームカミングデー 2026", description: "神奈川大学で開催。司会を担当しました。", url: "https://x.com/kbas_jp/status/2115277389106229739" },
+  { date: "2026-07", category: "アナウンス・司会", title: "中山商店街 盆踊り大会", description: "ちびっこスイカ割り大会の実況、盆踊りの曲紹介、場内アナウンスを担当しました。", url: "https://x.com/kbas_jp/status/2081186218327597434" },
+  { date: "2026-02", category: "アナウンス・司会", title: "課外活動団体を讃える会", description: "司会を担当しました。", url: "https://x.com/kbas_jp/status/2018216613515006430" },
 ];

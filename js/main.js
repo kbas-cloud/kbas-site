@@ -191,12 +191,16 @@
   }
 
   /* ---------- Works ---------- */
+  // カテゴリ定義：文字列でも { name, label } でも書ける
+  var catDefs = (window.WORK_CATEGORIES || []).map(function (c) {
+    return typeof c === "string" ? { name: c, label: c } : { name: c.name, label: c.label || c.name };
+  });
   var works = (window.WORKS || []).filter(function (w, i) {
     // data/works.js の書き間違いをコンソールで知らせる（表示は止めない）
     var where = "data/works.js の " + (i + 1) + " 件目";
     if (!w || !w.title) { console.warn(where + "：title がありません"); return false; }
     if (!/^\d{4}-\d{2}(-\d{2})?$/.test(w.date || "")) console.warn(where + "（" + w.title + "）：date は \"2026-12\" か \"2026-12-01\" の形で書いてください");
-    if ((window.WORK_CATEGORIES || []).length && (window.WORK_CATEGORIES || []).indexOf(w.category) === -1) {
+    if (catDefs.length && !catDefs.some(function (c) { return c.name === w.category; })) {
       console.warn(where + "（" + w.title + "）：category \"" + w.category + "\" は WORK_CATEGORIES にありません");
     }
     return true;
@@ -206,9 +210,11 @@
   var state = { order: "desc", category: "", expanded: false };
   var WORKS_LIMIT = typeof window.WORKS_LIMIT === "number" ? window.WORKS_LIMIT : 6;
 
-  var categories = (window.WORK_CATEGORIES || []).slice();
+  var categories = catDefs.slice();
   works.forEach(function (w) {
-    if (w.category && categories.indexOf(w.category) === -1) categories.push(w.category);
+    if (w.category && !categories.some(function (c) { return c.name === w.category; })) {
+      categories.push({ name: w.category, label: w.category });
+    }
   });
 
   function formatDate(d) {
@@ -261,7 +267,7 @@
     });
 
     if (list.length === 0) {
-      worksList.appendChild(el("p", "empty", "準備中です。"));
+      worksList.appendChild(el("p", "empty", state.category ? "この分類の実績はまだありません。" : "準備中です。"));
       return;
     }
 
@@ -304,6 +310,14 @@
     options.forEach(function (o) {
       var b = el("button", "filter", o.label);
       b.type = "button";
+      if (o.count != null) {
+        var n = el("span", "filter-count", String(o.count));
+        n.setAttribute("aria-hidden", "true");
+        b.appendChild(n);
+        if (!o.count) b.classList.add("is-zero");
+      }
+      if (o.aria) b.setAttribute("aria-label", o.aria);
+      if (o.title) b.title = o.title;
       b.setAttribute("aria-pressed", String(state[key] === o.value));
       b.addEventListener("click", function () {
         state[key] = o.value;
@@ -320,11 +334,18 @@
 
   if (works.length > 0) {
     if (categories.length > 0) {
-      segmented("カテゴリで絞り込み", [{ label: "すべて", value: "" }].concat(categories.map(function (c) {
-        return { label: c, value: c };
+      var countOf = function (name) {
+        return works.filter(function (w) { return w.category === name; }).length;
+      };
+      segmented("分類で絞り込み", [{ label: "All", value: "", count: works.length, aria: "すべて（" + works.length + " 件）" }].concat(categories.map(function (c) {
+        var n = countOf(c.name);
+        return { label: c.label, value: c.name, count: n, title: c.name, aria: c.name + "（" + n + " 件）" };
       })), "category");
     }
-    segmented("並び順", [{ label: "新しい順", value: "desc" }, { label: "古い順", value: "asc" }], "order");
+    segmented("並び順", [
+      { label: "Newest", value: "desc", aria: "新しい順" },
+      { label: "Oldest", value: "asc", aria: "古い順" }
+    ], "order");
   }
   renderWorks();
 
