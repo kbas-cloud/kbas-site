@@ -259,17 +259,37 @@ a.sns:hover .sns-arrow { transform: translate(3px, -3px); }
 .fact-note { display: block; font-family: var(--font-mono); font-size: .68rem; font-weight: 400; color: var(--gray-500); letter-spacing: .04em; }
 
 /* ---------- Footer ---------- */
-.footer { background: var(--black); color: var(--gray-500); padding: 72px 0 32px; }
+.footer { background: var(--black); color: var(--gray-500); padding: 0 0 28px; }
 .footer-inner { display: flex; flex-direction: column; gap: 40px; }
 .footer-logo { width: 100%; height: auto; filter: invert(1); }
 .footer-meta {
   display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between;
-  border-top: 1px solid #2a2a2a; padding-top: 20px;
+  padding-top: 28px;
   font-family: var(--font-mono); font-size: .72rem; letter-spacing: .06em;
 }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; text-transform: uppercase; }
 .footer-nav a { text-decoration: none; color: var(--white); }
 .footer-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Request ---------- */
+.request-list {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 40px; border-top: 1px solid var(--black); border-left: 1px solid var(--hair);
+}
+.request-list li {
+  display: flex; align-items: center; min-height: calc(var(--cell, 48px) * 1.5); padding: 0 18px;
+  border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
+  background: var(--white);
+  font-family: "Shippori Mincho", "Yu Mincho", serif; font-weight: 600; font-size: 1.05rem; letter-spacing: .08em;
+}
+.request-contact { margin-top: 48px; }
+.request-title { font-family: "Shippori Mincho", "Yu Mincho", serif; font-weight: 600; font-size: 1.15rem; letter-spacing: .12em; }
+.request-contact .join-text { margin-top: 6px; }
+.request-contact .join-actions + .join-actions { margin-top: 10px; }
+@media (max-width: 600px) {
+  .request-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .request-list li { padding: 0 12px; font-size: .92rem; letter-spacing: .02em; word-break: keep-all; }
+}
 
 /* ==========================================================
    方眼とマスの仕組み（線で囲んだ正方形の UI・点の方眼）

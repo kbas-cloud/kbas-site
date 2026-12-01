@@ -63,7 +63,7 @@
   var controls = document.getElementById("works-filters");
   var state = { order: "desc", category: "" };
 
-  var categories = [];
+  var categories = (window.WORK_CATEGORIES || []).slice();
   works.forEach(function (w) {
     if (w.category && categories.indexOf(w.category) === -1) categories.push(w.category);
   });
@@ -154,8 +154,8 @@
   }
 
   if (works.length > 0) {
-    if (categories.length > 1) {
-      segmented("カテゴリで絞り込み", [{ label: "All", value: "" }].concat(categories.map(function (c) {
+    if (categories.length > 0) {
+      segmented("カテゴリで絞り込み", [{ label: "すべて", value: "" }].concat(categories.map(function (c) {
         return { label: c, value: c };
       })), "category");
     }
@@ -188,15 +188,16 @@
     connectionList.appendChild(li);
   });
 
-  /* ---------- Join: DM buttons ---------- */
-  var actions = document.getElementById("join-actions");
-  sns.filter(function (c) { return c.dm; }).forEach(function (c, i) {
-    var a = el("a", "button");
-    external(a, c.dm);
-    a.innerHTML = iconFor(c.name);
-    a.firstChild.setAttribute("aria-hidden", "true");
-    a.appendChild(document.createTextNode(c.name + " で DM する"));
-    actions.appendChild(a);
+  /* ---------- DM buttons (部員募集・依頼) ---------- */
+  document.querySelectorAll("[data-dm-buttons]").forEach(function (box) {
+    sns.filter(function (c) { return c.dm; }).forEach(function (c) {
+      var a = el("a", "button");
+      external(a, c.dm);
+      a.innerHTML = iconFor(c.name);
+      a.firstChild.setAttribute("aria-hidden", "true");
+      a.appendChild(document.createTextNode(c.name + " で DM する"));
+      box.appendChild(a);
+    });
   });
 
   /* ---------- Sound effects ---------- */
