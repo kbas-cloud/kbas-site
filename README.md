@@ -8,8 +8,10 @@ KBASは神奈川大学の公認団体である、放送研究会KBASの通称で
 
 ## サイトについて
 
-- **About**：部活の紹介
+- **About**：部活の紹介・部員募集
+- **Activities**：活動内容
+- **Request**：依頼の受付
 - **Works**：活動実績
-- **Connection**：SNS の一覧
+- **Connection**：SNS・お問い合わせ
 
 公開先：https://kbas-cloud.github.io/kbas-site/

@@ -206,23 +206,27 @@
     return String(d || "").replace(/-/g, ".");
   }
 
+  function linkLabel(url) {
+    if (/\/\/(www\.)?(x|twitter)\.com\//.test(url)) return "X の投稿を見る ↗";
+    if (/\/\/(www\.)?instagram\.com\//.test(url)) return "Instagram の投稿を見る ↗";
+    if (/\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(url)) return "YouTube で見る ↗";
+    return "詳しく見る ↗";
+  }
+
   function card(w) {
     var li = el("li", "work-card");
     var box = el(w.url ? "a" : "div", "work-card-inner");
     if (w.url) external(box, w.url);
 
-    var media = el("div", "work-media");
     if (w.image) {
+      var media = el("div", "work-media");
       var img = el("img");
       img.src = w.image;
       img.alt = "";
       img.loading = "lazy";
       media.appendChild(img);
-    } else {
-      media.classList.add("is-empty");
-      media.appendChild(el("span", "work-media-label", w.category || "KBAS"));
+      box.appendChild(media);
     }
-    box.appendChild(media);
 
     var body = el("div", "work-body");
     var meta = el("div", "work-meta");
@@ -231,7 +235,7 @@
     body.appendChild(meta);
     body.appendChild(el("h3", "work-title", w.title));
     if (w.description) body.appendChild(el("p", "work-desc", w.description));
-    if (w.url) body.appendChild(el("span", "work-more", "詳しく見る ↗"));
+    if (w.url) body.appendChild(el("span", "work-more", linkLabel(w.url)));
     box.appendChild(body);
 
     li.appendChild(box);
@@ -376,6 +380,25 @@
       a.firstChild.setAttribute("aria-hidden", "true");
       a.appendChild(document.createTextNode(c.name + " で DM する"));
       box.appendChild(a);
+    });
+  });
+
+  /* ---------- Copy buttons（data-copy） ---------- */
+  document.querySelectorAll("[data-copy]").forEach(function (b) {
+    var label = b.querySelector("[data-copy-label]") || b;
+    var original = label.textContent;
+    b.addEventListener("click", function () {
+      copyText(b.getAttribute("data-copy")).then(function () {
+        label.textContent = "Copied";
+        b.classList.add("is-copied");
+      }, function () {
+        label.textContent = "コピーできませんでした";
+      });
+      clearTimeout(b._t);
+      b._t = setTimeout(function () {
+        label.textContent = original;
+        b.classList.remove("is-copied");
+      }, 2000);
     });
   });
 
