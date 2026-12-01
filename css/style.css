@@ -325,6 +325,7 @@ a.sns:hover .sns-note { border-color: #444; color: var(--gray-200); }
 .request-title { font-family: "Shippori Mincho", "Yu Mincho", serif; font-weight: 600; font-size: 1.15rem; letter-spacing: .12em; }
 .request-contact .join-text { margin-top: 6px; }
 .request-contact .join-actions + .join-actions { margin-top: 10px; }
+.request-note { margin-top: 20px; font-size: .74rem; line-height: 1.8; letter-spacing: .04em; color: var(--gray-500); }
 @media (max-width: 600px) {
   .request-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .request-scope li { padding: 18px 14px 20px; }
@@ -707,4 +708,8 @@ a.work-card-inner:active { box-shadow: 1px 1px 0 var(--black); transform: transl
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
+  .section-head.reveal:not(.is-visible) > *, .section-body.reveal:not(.is-visible) > * { opacity: 1; transform: none; clip-path: none; }
+}
+@media print {
+  .reveal, .section-head.reveal:not(.is-visible) > *, .section-body.reveal:not(.is-visible) > * { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }
