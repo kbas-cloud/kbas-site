@@ -255,25 +255,8 @@ a.sns:hover .sns-arrow { transform: translate(3px, -3px); }
 }
 .button svg { width: 16px; height: 16px; }
 .button:hover { background: var(--black); color: var(--white); }
-.button-primary { background: var(--black); color: var(--white); }
-.button-primary:hover { background: var(--white); color: var(--black); }
-
-/* ---------- Sound toggle ---------- */
-.sound-toggle {
-  position: fixed; right: 20px; bottom: 20px; z-index: 40;
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 9px 16px; border-radius: 999px;
-  background: var(--white); color: var(--black); border: 1px solid var(--black);
-  font: 400 .72rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
-  transition: background-color .25s, color .25s;
-}
-.sound-toggle[aria-pressed="true"] { background: var(--black); color: var(--white); }
-.sound-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
-.sound-bars i { display: block; width: 2px; height: 30%; background: currentColor; }
-.sound-toggle[aria-pressed="true"] .sound-bars i { animation: eq .9s ease-in-out infinite alternate; }
-.sound-toggle[aria-pressed="true"] .sound-bars i:nth-child(2) { animation-delay: -.3s; }
-.sound-toggle[aria-pressed="true"] .sound-bars i:nth-child(3) { animation-delay: -.6s; }
-@keyframes eq { from { height: 25%; } to { height: 100%; } }
+.button { background: var(--white); }
+.fact-note { display: block; font-family: var(--font-mono); font-size: .68rem; font-weight: 400; color: var(--gray-500); letter-spacing: .04em; }
 
 /* ---------- Footer ---------- */
 .footer { background: var(--black); color: var(--gray-500); padding: 72px 0 32px; }
@@ -287,6 +270,114 @@ a.sns:hover .sns-arrow { transform: translate(3px, -3px); }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; text-transform: uppercase; }
 .footer-nav a { text-decoration: none; color: var(--white); }
 .footer-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ==========================================================
+   方眼とマスの仕組み（線で囲んだ正方形の UI・点の方眼）
+   ========================================================== */
+:root {
+  --cell: 48px;
+  --hair: #d4d4d4;
+  --font-mincho: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+}
+body {
+  background-color: var(--white);
+  background-image: radial-gradient(circle at center, #cfcfcf 0.8px, transparent 1.2px);
+  background-size: var(--cell) var(--cell);
+  background-position: calc(var(--cell) / -2) calc(var(--cell) / -2);
+}
+
+/* 日本語の見出しは明朝 */
+.statement, .section-ja, .activities h3, .join-title, .hero-sub, .work-title {
+  font-family: var(--font-mincho);
+}
+.statement { font-weight: 600; letter-spacing: .06em; word-break: keep-all; overflow-wrap: anywhere; }
+.section-ja { font-weight: 600; letter-spacing: .3em; color: var(--black); }
+.activities h3 { font-weight: 600; letter-spacing: .1em; }
+.join-title { font-weight: 600; letter-spacing: .12em; }
+.hero-sub { font-weight: 600; letter-spacing: .24em; }
+.work-title { font-weight: 600; letter-spacing: .04em; }
+
+/* ヘッダー：線で囲んだマス */
+.header { background: transparent; border-bottom: 0; pointer-events: none; }
+.header.is-scrolled { border-bottom-color: transparent; }
+.header-inner { height: auto; padding-top: 16px; align-items: flex-start; }
+.header .brand, .header .nav, .header .menu-button { pointer-events: auto; }
+.brand {
+  height: var(--cell); padding: 0 14px;
+  background: var(--white); border: 1px solid var(--hair);
+}
+.brand-logo { height: 20px; }
+.nav { gap: 0; background: var(--white); }
+.nav a {
+  display: flex; align-items: center; height: var(--cell); padding: 0 16px;
+  border: 1px solid var(--hair); margin-left: -1px;
+  transition: background-color .2s, color .2s;
+}
+.nav a:not(.nav-cta)::after { display: none; }
+.nav a:hover, .nav a.is-current { background: var(--black); color: var(--white); border-color: var(--black); position: relative; z-index: 1; }
+.nav a:hover .nav-no, .nav a.is-current .nav-no { color: var(--gray-500); }
+.nav-cta { border-radius: 0; padding: 0 20px; background: var(--black); color: var(--white); border-color: var(--black) !important; }
+.nav-cta:hover { background: var(--white) !important; color: var(--black) !important; }
+
+/* セクション見出しの線を細く */
+.section { border-bottom: 1px solid var(--hair); background: transparent; }
+.facts, .activities, .connection, .join, .hero-bottom { border-top-color: var(--black); }
+
+/* ボタン・フィルタ：角を立てたマス */
+.button { border-radius: 0; height: var(--cell); padding: 0 22px; }
+.seg { gap: 0; }
+.filter {
+  border-radius: 0; height: 36px; padding: 0 16px; margin-left: -1px;
+  border-color: var(--hair); background: var(--white);
+}
+.filter[aria-pressed="true"] { position: relative; z-index: 1; }
+.work-card-inner { border-radius: 0; border-color: var(--hair); }
+.work-tag { border-radius: 0; border-color: var(--hair); }
+.work-media { border-bottom-color: var(--hair); }
+.facts div, .facts div + div { background: var(--white); }
+.facts div + div { border-left-color: var(--hair); }
+.activities li, .sns { border-bottom-color: var(--hair); }
+.sns { background: var(--white); }
+.activities li { background: var(--white); }
+.sns-icon { border-radius: 0; }
+
+/* 効果音の切り替え：縦に 2 マス */
+.sound-toggle {
+  position: fixed; right: 16px; bottom: 16px; z-index: 40;
+  display: flex; flex-direction: column; padding: 0; border: 0; background: none; cursor: pointer;
+  font-family: var(--font-mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--black);
+}
+.sound-cell {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: calc(var(--cell) * 2); height: var(--cell);
+  background: var(--white); border: 1px solid var(--hair);
+}
+.sound-cell + .sound-cell { margin-top: -1px; }
+.sound-toggle:hover .sound-title { background: var(--black); color: var(--white); border-color: var(--black); }
+.sound-state .s-on, .sound-state .s-off { padding: 0 2px; }
+.sound-toggle[aria-pressed="true"] .s-off, .sound-toggle[aria-pressed="false"] .s-on { color: var(--gray-500); }
+.sound-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
+.sound-bars i { display: block; width: 2px; height: 30%; background: currentColor; }
+.sound-toggle[aria-pressed="true"] .sound-bars i { animation: eq .9s ease-in-out infinite alternate; }
+.sound-toggle[aria-pressed="true"] .sound-bars i:nth-child(2) { animation-delay: -.3s; }
+.sound-toggle[aria-pressed="true"] .sound-bars i:nth-child(3) { animation-delay: -.6s; }
+@keyframes eq { from { height: 25%; } to { height: 100%; } }
+
+@media (max-width: 800px) {
+  .header-inner { padding-top: 12px; }
+  .menu-button {
+    width: var(--cell); height: var(--cell); margin-right: 0;
+    background: var(--white); border: 1px solid var(--hair);
+  }
+  .nav {
+    inset: calc(var(--cell) + 12px) 16px auto; padding: 0; border: 0; background: transparent;
+    font-size: 1rem;
+  }
+  .nav a { margin-left: 0; margin-top: -1px; padding: 0 16px; border: 1px solid var(--hair); background: var(--white); }
+  .nav .nav-cta { margin-top: -1px; justify-content: center; padding: 0; }
+  .sound-cell { width: var(--cell); font-size: .6rem; }
+  .sound-title { font-size: 0; gap: 0; }
+}
 
 /* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s var(--ease), transform .9s var(--ease); }

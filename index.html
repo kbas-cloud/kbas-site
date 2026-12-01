@@ -12,7 +12,7 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -62,9 +62,9 @@
         <div class="section-body">
           <p class="statement">KBAS は、神奈川大学の公認団体<br class="pc">「放送研究会」の通称です。</p>
           <dl class="facts">
-            <div><dt>活動日</dt><dd>毎週 〇曜日</dd></div>
+            <div><dt>活動日</dt><dd>毎週 月・火<span class="fact-note">2026 年度後期</span></dd></div>
             <div><dt>活動場所</dt><dd>22-324、22-326（スタジオ）</dd></div>
-            <div><dt>部員数</dt><dd>〇〇名</dd></div>
+            <div><dt>部員数</dt><dd>約 15 名</dd></div>
           </dl>
           <div class="join" id="join">
             <h3 class="join-title">部員募集</h3>
@@ -119,8 +119,8 @@
   </main>
 
   <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" hidden>
-    <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="sound-label">Sound Off</span>
+    <span class="sound-cell sound-title"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>Sound</span>
+    <span class="sound-cell sound-state"><span class="s-on">On</span>/<span class="s-off">Off</span></span>
   </button>
 
   <footer class="footer">

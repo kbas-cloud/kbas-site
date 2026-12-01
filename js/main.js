@@ -191,7 +191,7 @@
   /* ---------- Join: DM buttons ---------- */
   var actions = document.getElementById("join-actions");
   sns.filter(function (c) { return c.dm; }).forEach(function (c, i) {
-    var a = el("a", "button" + (i === 0 ? " button-primary" : ""));
+    var a = el("a", "button");
     external(a, c.dm);
     a.innerHTML = iconFor(c.name);
     a.firstChild.setAttribute("aria-hidden", "true");
@@ -227,7 +227,7 @@
     var setEnabled = function (on) {
       enabled = on;
       toggle.setAttribute("aria-pressed", String(on));
-      toggle.querySelector(".sound-label").textContent = on ? "Sound On" : "Sound Off";
+      toggle.setAttribute("aria-label", on ? "効果音：オン" : "効果音：オフ");
       try { localStorage.setItem("kbas-sound", on ? "1" : "0"); } catch (e) {}
     };
 
@@ -254,6 +254,20 @@
       lastHover = now;
       play("hover");
     });
+  }
+
+  /* ---------- Current section in nav ---------- */
+  var navLinks = nav.querySelectorAll('a[href^="#"]:not(.nav-cta)');
+  if ("IntersectionObserver" in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(function (a) {
+          a.classList.toggle("is-current", a.getAttribute("href") === "#" + entry.target.id);
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("main section[id]").forEach(function (sec) { spy.observe(sec); });
   }
 
   /* ---------- Reveal on scroll ---------- */
