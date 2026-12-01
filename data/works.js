@@ -8,6 +8,9 @@
 //   url:         詳細ページのリンク（省略可）
 //   image:       画像のパス（例 "images/works/festival.jpg"、省略可）
 
+// 最初に表示する件数（それ以上は「もっと見る」で表示）
+window.WORKS_LIMIT = 6;
+
 // 絞り込みボタンに出すカテゴリ（この順で並びます）
 window.WORK_CATEGORIES = ["技術", "アナウンス"];
 

@@ -80,7 +80,8 @@
   var works = (window.WORKS || []).slice();
   var worksList = document.getElementById("works-list");
   var controls = document.getElementById("works-filters");
-  var state = { order: "desc", category: "" };
+  var state = { order: "desc", category: "", expanded: false };
+  var WORKS_LIMIT = typeof window.WORKS_LIMIT === "number" ? window.WORKS_LIMIT : 6;
 
   var categories = (window.WORK_CATEGORIES || []).slice();
   works.forEach(function (w) {
@@ -137,6 +138,9 @@
       return;
     }
 
+    var total = list.length;
+    if (!state.expanded && total > WORKS_LIMIT) list = list.slice(0, WORKS_LIMIT);
+
     var currentYear = null, grid = null;
     list.forEach(function (w) {
       var year = String(w.date).slice(0, 4) || "—";
@@ -150,6 +154,20 @@
       }
       grid.appendChild(card(w));
     });
+
+    if (total > WORKS_LIMIT) {
+      var more = el("button", "button works-more",
+        state.expanded ? "閉じる" : "もっと見る（残り " + (total - WORKS_LIMIT) + " 件）");
+      more.type = "button";
+      more.setAttribute("aria-expanded", String(state.expanded));
+      more.addEventListener("click", function () {
+        var collapsing = state.expanded;
+        state.expanded = !state.expanded;
+        renderWorks();
+        if (collapsing) document.getElementById("works").scrollIntoView({ behavior: "smooth" });
+      });
+      worksList.appendChild(more);
+    }
   }
 
   function segmented(label, options, key) {
@@ -162,6 +180,7 @@
       b.setAttribute("aria-pressed", String(state[key] === o.value));
       b.addEventListener("click", function () {
         state[key] = o.value;
+        state.expanded = false;
         wrap.querySelectorAll(".filter").forEach(function (x) {
           x.setAttribute("aria-pressed", String(x === b));
         });
