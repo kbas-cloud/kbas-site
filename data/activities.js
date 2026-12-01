@@ -12,11 +12,11 @@ window.ACTIVITIES = [
     title: "技術",
     en: "Technical",
     model: "laptop",
-    summary: "PA・動画編集・番組制作など、機材を使う活動",
-    lead: "音響や映像の機材を扱い、<br>PA や動画編集、番組制作を担当します。",
+    summary: "PA や番組・動画の制作など、機材を使う活動",
+    lead: "音響や映像の機材を扱い、<br>PA や番組・動画の制作を担当します。",
     groups: [
-      { label: "主な内容", items: ["PA（音響）", "動画編集", "番組制作", "機材の運用"] },
-      { label: "創作活動", items: ["音楽", "放送作品", "YouTube 向けの動画"] }
+      { label: "主な内容", items: ["PA（音響）", "番組・動画制作", "機材の運用"] },
+      { label: "作品づくり", items: ["放送作品", "YouTube 向けの動画"] }
     ]
   },
   {
