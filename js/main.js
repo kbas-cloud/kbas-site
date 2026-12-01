@@ -25,6 +25,25 @@
     a.rel = "noopener";
   }
 
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = el("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      ok ? resolve() : reject();
+    });
+  }
+
   /* ---------- Header / Menu ---------- */
   var header = document.getElementById("header");
   var nav = document.getElementById("nav");
@@ -209,8 +228,15 @@
   }
   sns.forEach(function (c) {
     var li = el("li", "reveal");
-    var row = el(c.url ? "a" : "div", "sns" + (c.url ? "" : " is-disabled"));
-    if (c.url) external(row, c.url);
+    var row;
+    if (c.copy) {
+      row = el("button", "sns is-copy");
+      row.type = "button";
+      row.setAttribute("aria-label", c.name + " " + c.copy + " をコピー");
+    } else {
+      row = el(c.url ? "a" : "div", "sns" + (c.url ? "" : " is-disabled"));
+      if (c.url) external(row, c.url);
+    }
 
     var icon = el("span", "sns-icon");
     icon.setAttribute("aria-hidden", "true");
@@ -219,10 +245,29 @@
 
     var text = el("span");
     text.appendChild(el("span", "sns-name", c.name));
-    text.appendChild(el("span", "sns-id", c.url ? c.id : "準備中"));
+    text.appendChild(el("span", "sns-id", c.url || c.copy ? c.id : "準備中"));
     if (c.note) text.appendChild(el("span", "sns-note", c.note));
     row.appendChild(text);
-    if (c.url) row.appendChild(el("span", "sns-arrow", "↗"));
+    if (c.copy) {
+      var label = el("span", "sns-copy", "Copy");
+      label.setAttribute("aria-live", "polite");
+      row.appendChild(label);
+      row.addEventListener("click", function () {
+        copyText(c.copy).then(function () {
+          label.textContent = "Copied";
+          row.classList.add("is-copied");
+        }, function () {
+          label.textContent = "コピーできませんでした";
+        });
+        clearTimeout(row._t);
+        row._t = setTimeout(function () {
+          label.textContent = "Copy";
+          row.classList.remove("is-copied");
+        }, 2000);
+      });
+    } else if (c.url) {
+      row.appendChild(el("span", "sns-arrow", "↗"));
+    }
     li.appendChild(row);
     connectionList.appendChild(li);
   });

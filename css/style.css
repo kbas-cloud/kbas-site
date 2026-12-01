@@ -223,6 +223,10 @@ a.work-card-inner:hover .work-media img { filter: none; }
   padding: 26px 0; border-bottom: 1px solid var(--line); text-decoration: none;
   transition: padding .35s var(--ease), background-color .35s;
 }
+button.sns { width: 100%; font: inherit; color: inherit; text-align: left; background: none; border-width: 0 0 1px; cursor: pointer; }
+.sns-copy { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; padding: 6px 10px; border: 1px solid currentColor; }
+.sns.is-copied .sns-copy { background: var(--black); color: var(--white); border-color: var(--black); }
+button.sns:hover .sns-copy, button.sns:focus-visible .sns-copy { background: var(--black); color: var(--white); border-color: var(--black); }
 a.sns:hover { padding-left: 16px; padding-right: 16px; background: var(--black); color: var(--white); }
 a.sns:hover .sns-icon { border-color: var(--white); }
 a.sns:hover .sns-id { color: var(--gray-500); }
