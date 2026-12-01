@@ -47,8 +47,7 @@ ol, ul { list-style: none; padding: 0; }
 .header.is-scrolled { border-bottom-color: var(--line); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .brand { display: inline-flex; align-items: center; text-decoration: none; }
-.brand-logo { height: 32px; width: auto; }
-.brand-text { font-family: var(--font-en); font-weight: 600; font-size: 1.2rem; letter-spacing: .14em; }
+.brand-logo { height: 26px; width: auto; }
 
 .nav { display: flex; align-items: center; gap: 32px; font-family: var(--font-en); font-size: .88rem; letter-spacing: .04em; }
 .nav a { position: relative; text-decoration: none; }
@@ -107,12 +106,8 @@ ol, ul { list-style: none; padding: 0; }
 .hero-meta { font-family: var(--font-en); font-size: .78rem; letter-spacing: .08em; color: var(--gray-500); text-align: right; line-height: 1.6; }
 
 .hero-mark { display: flex; justify-content: center; align-items: center; flex: 1; }
-.hero-logo { width: min(560px, 72vw); height: auto; }
-.hero-wordmark {
-  font-family: var(--font-en); font-weight: 600;
-  font-size: clamp(6rem, 31vw, 22rem); line-height: .82; letter-spacing: -.045em;
-  text-align: center;
-}
+.hero-title { width: 100%; display: flex; justify-content: center; }
+.hero-logo { width: min(820px, 100%); height: auto; }
 
 .hero-bottom {
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px;
@@ -266,9 +261,9 @@ a.sns:hover .sns-arrow { transform: translate(3px, -3px); }
 .button-primary:hover { background: transparent; color: var(--white); }
 
 /* ---------- Footer ---------- */
-.footer { background: var(--black); color: var(--gray-500); padding: 28px 0 32px; }
-.footer-inner { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; border-top: 1px solid #333; padding-top: 28px; }
-.footer-brand { color: var(--white); font-family: var(--font-en); font-weight: 600; letter-spacing: .14em; }
+.footer { background: var(--black); color: var(--gray-500); padding: 28px 0 32px; border-top: 1px solid #262626; }
+.footer-inner { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; }
+.footer-logo { height: 20px; width: auto; filter: invert(1); }
 
 /* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
