@@ -15,8 +15,8 @@ window.ACTIVITIES = [
     summary: "機材を使った PA や、番組・動画の制作",
     lead: "音響や映像の機材を扱い、<br>PA や番組・動画の制作を行っています。",
     groups: [
-      { label: "主な内容", items: ["PA（音響）", "番組・動画制作", "機材の運用"] },
-      { label: "作品づくり", items: ["放送作品", "YouTube 向けの動画"] }
+      { label: "主な内容", items: ["番組・動画制作", "PA（音響）", "機材の運用"] },
+      { label: "作品づくり・創作活動", items: ["放送作品", "YouTube 向けの動画"] }
     ]
   },
   {
