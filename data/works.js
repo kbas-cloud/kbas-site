@@ -34,7 +34,7 @@ window.WORK_CATEGORIES = [
 
 window.WORKS = [
   // ---- ここから追加 ----
-  { date: "2026-12-15", category: "アナウンス・司会", title: "第103回箱根駅伝 壮行会", description: "司会を担当しました。"},
+  { date: "2026-12-15", category: "アナウンス・司会", title: "第103回箱根駅伝 壮行会", description: "司会を担当しました。" },
   { date: "2026-11-08", category: "アナウンス・司会", title: "神奈川大学サッカー部", description: "場内アナウンスを担当しました。" },
   { date: "2026-11-03", category: "アナウンス・司会", title: "中山まつり", description: "アナウンスを担当しました。" },
   { date: "2026-10-24", category: "アナウンス・司会", title: "チアホリック＆K-poppin", description: "MC を担当しました。", url: "https://x.com/kbas_jp/status/2115281147542536488" },
